@@ -1,0 +1,25 @@
+{
+  "hospitalAssetApp": {
+    "countryOfOrigin": {
+      "home": {
+        "title": "Country Of Origins",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Country Of Origin",
+        "createOrEditLabel": "Create or edit a Country Of Origin",
+        "notFound": "No Country Of Origins found"
+      },
+      "created": "A new Country Of Origin is created with identifier {{ param }}",
+      "updated": "A Country Of Origin is updated with identifier {{ param }}",
+      "deleted": "A Country Of Origin is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Country Of Origin {{ id }}?"
+      },
+      "detail": {
+        "title": "Country Of Origin"
+      },
+      "id": "ID",
+      "code": "Code",
+      "name": "Name"
+    }
+  }
+}

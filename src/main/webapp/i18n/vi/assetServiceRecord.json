@@ -1,0 +1,31 @@
+{
+  "hospitalAssetApp": {
+    "assetServiceRecord": {
+      "home": {
+        "title": "Asset Service Records",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Thêm mới một Asset Service Record",
+        "createOrEditLabel": "Thêm mới hoặc cập nhật Asset Service Record",
+        "notFound": "No Asset Service Records found"
+      },
+      "created": "Một Asset Service Record mới được tạo với định danh {{ param }}",
+      "updated": "Một Asset Service Record cập nhật với định danh {{ param }}",
+      "deleted": "Một Asset Service Record đã xóa với định danh {{ param }}",
+      "delete": {
+        "question": "Bạn có chắc là muốn xóa Asset Service Record {{ id }}?"
+      },
+      "detail": {
+        "title": "Asset Service Record"
+      },
+      "id": "ID",
+      "serviceDate": "Service Date",
+      "type": "Type",
+      "description": "Description",
+      "cost": "Cost",
+      "nextServiceDate": "Next Service Date",
+      "warrantyClaim": "Warranty Claim",
+      "asset": "Asset",
+      "performedBy": "Performed By"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (location(); as locationRef) {
+      <div>
+        <h2 data-cy="locationDetailsHeading"><span jhiTranslate="hospitalAssetApp.location.detail.title">Location</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ locationRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.location.code">Code</span></dt>
+          <dd>
+            <span>{{ locationRef.code }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.location.name">Name</span></dt>
+          <dd>
+            <span>{{ locationRef.name }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.location.building">Building</span></dt>
+          <dd>
+            <span>{{ locationRef.building }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.location.floor">Floor</span></dt>
+          <dd>
+            <span>{{ locationRef.floor }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.location.room">Room</span></dt>
+          <dd>
+            <span>{{ locationRef.room }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.location.description">Description</span></dt>
+          <dd>
+            <span>{{ locationRef.description }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Quay lại</span>
+        </button>
+
+        <button type="button" [routerLink]="['/location', locationRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Sửa</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

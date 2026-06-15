@@ -1,0 +1,25 @@
+{
+  "hospitalAssetApp": {
+    "countryOfOrigin": {
+      "home": {
+        "title": "Country Of Origins",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Thêm mới một Country Of Origin",
+        "createOrEditLabel": "Thêm mới hoặc cập nhật Country Of Origin",
+        "notFound": "No Country Of Origins found"
+      },
+      "created": "Một Country Of Origin mới được tạo với định danh {{ param }}",
+      "updated": "Một Country Of Origin cập nhật với định danh {{ param }}",
+      "deleted": "Một Country Of Origin đã xóa với định danh {{ param }}",
+      "delete": {
+        "question": "Bạn có chắc là muốn xóa Country Of Origin {{ id }}?"
+      },
+      "detail": {
+        "title": "Country Of Origin"
+      },
+      "id": "ID",
+      "code": "Code",
+      "name": "Name"
+    }
+  }
+}

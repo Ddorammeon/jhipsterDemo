@@ -1,0 +1,28 @@
+@if (transferRecord) {
+  <form name="deleteForm" (ngSubmit)="confirmDelete(transferRecord.id!)">
+    <div class="modal-header">
+      <h4 class="modal-title" data-cy="transferRecordDeleteDialogHeading" jhiTranslate="entity.delete.title">Xác nhận hành động xóa</h4>
+    </div>
+
+    <div class="modal-body">
+      <jhi-alert-error />
+      <p
+        id="jhi-delete-transferRecord-heading"
+        jhiTranslate="hospitalAssetApp.transferRecord.delete.question"
+        [translateValues]="{ id: transferRecord.id }"
+      >
+        Bạn có chắc là muốn xóa Transfer Record {{ transferRecord.id }}?
+      </p>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" data-dismiss="modal" (click)="cancel()">
+        <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Hủy</span>
+      </button>
+
+      <button id="jhi-confirm-delete-transferRecord" data-cy="entityConfirmDeleteButton" type="submit" class="btn btn-danger">
+        <fa-icon icon="times"></fa-icon>&nbsp;<span jhiTranslate="entity.action.delete">Xóa</span>
+      </button>
+    </div>
+  </form>
+}

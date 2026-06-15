@@ -1,0 +1,8 @@
+id;code;full_name;phone;email;employee_code;status;note;user_id;department_id;position_id
+1;EMP-001;Nguyễn Văn An;0901234567;admin@hospital.vn;NV-001;ACTIVE;../fake-data/blob/hipster.txt;1;5;1
+2;EMP-002;Trần Thị Bình;0902345678;user@hospital.vn;NV-002;ACTIVE;../fake-data/blob/hipster.txt;2;1;4
+3;EMP-003;Nguyễn Minh Tuấn;0903456789;assetmgr@hospital.vn;NV-003;ACTIVE;../fake-data/blob/hipster.txt;3;5;2
+4;EMP-004;Trần Thị Lan;0904567890;nurse_cc@hospital.vn;NV-004;ACTIVE;../fake-data/blob/hipster.txt;4;1;4
+5;EMP-005;Lê Văn Hùng;0905678901;tech_img@hospital.vn;NV-005;ACTIVE;../fake-data/blob/hipster.txt;5;4;5
+6;EMP-006;Phạm Đức Anh;0906789012;maint@hospital.vn;NV-006;ACTIVE;../fake-data/blob/hipster.txt;6;7;6
+7;EMP-007;Hoàng Thị Mai;0907890123;auditor@hospital.vn;NV-007;ACTIVE;../fake-data/blob/hipster.txt;7;5;3

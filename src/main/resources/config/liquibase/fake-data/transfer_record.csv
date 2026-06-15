@@ -1,0 +1,7 @@
+id;transfer_date;note;asset_id;from_department_id;to_department_id;handled_by_id
+1;2026-04-10;../fake-data/blob/hipster.txt;7;5;1;3
+2;2026-04-15;../fake-data/blob/hipster.txt;12;5;1;3
+3;2026-05-02;../fake-data/blob/hipster.txt;2;2;1;3
+4;2026-05-18;../fake-data/blob/hipster.txt;3;4;5;3
+5;2026-06-01;../fake-data/blob/hipster.txt;14;5;1;4
+6;2026-06-05;../fake-data/blob/hipster.txt;5;4;5;3

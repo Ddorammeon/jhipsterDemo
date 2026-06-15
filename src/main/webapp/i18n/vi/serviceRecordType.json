@@ -1,0 +1,10 @@
+{
+  "hospitalAssetApp": {
+    "ServiceRecordType": {
+      "null": "",
+      "MAINTENANCE": "MAINTENANCE",
+      "REPAIR": "REPAIR",
+      "WARRANTY": "WARRANTY"
+    }
+  }
+}

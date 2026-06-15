@@ -1,0 +1,76 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (assetServiceRecord(); as assetServiceRecordRef) {
+      <div>
+        <h2 data-cy="assetServiceRecordDetailsHeading">
+          <span jhiTranslate="hospitalAssetApp.assetServiceRecord.detail.title">Asset Service Record</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ assetServiceRecordRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.assetServiceRecord.serviceDate">Service Date</span></dt>
+          <dd>
+            <span>{{ assetServiceRecordRef.serviceDate | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.assetServiceRecord.type">Type</span></dt>
+          <dd>
+            <span [jhiTranslate]="'hospitalAssetApp.ServiceRecordType.' + (assetServiceRecordRef.type ?? 'null')">{{
+              { null: '', MAINTENANCE: 'MAINTENANCE', REPAIR: 'REPAIR', WARRANTY: 'WARRANTY' }[assetServiceRecordRef.type ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.assetServiceRecord.description">Description</span></dt>
+          <dd>
+            <span>{{ assetServiceRecordRef.description }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.assetServiceRecord.cost">Cost</span></dt>
+          <dd>
+            <span>{{ assetServiceRecordRef.cost }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.assetServiceRecord.nextServiceDate">Next Service Date</span></dt>
+          <dd>
+            <span>{{ assetServiceRecordRef.nextServiceDate | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.assetServiceRecord.warrantyClaim">Warranty Claim</span></dt>
+          <dd>
+            <span>{{ assetServiceRecordRef.warrantyClaim }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.assetServiceRecord.asset">Asset</span></dt>
+          <dd>
+            @if (assetServiceRecord()!.asset) {
+              <div>
+                <a [routerLink]="['/asset', assetServiceRecord()!.asset?.id, 'view']">{{ assetServiceRecordRef.asset?.code }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.assetServiceRecord.performedBy">Performed By</span></dt>
+          <dd>
+            @if (assetServiceRecord()!.performedBy) {
+              <div>
+                <a [routerLink]="['/employee', assetServiceRecord()!.performedBy?.id, 'view']">{{
+                  assetServiceRecordRef.performedBy?.fullName
+                }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Quay lại</span>
+        </button>
+
+        <button type="button" [routerLink]="['/asset-service-record', assetServiceRecordRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Sửa</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

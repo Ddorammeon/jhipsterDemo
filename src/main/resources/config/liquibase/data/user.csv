@@ -1,0 +1,8 @@
+id;login;password_hash;first_name;last_name;email;image_url;activated;lang_key;created_by;last_modified_by
+1;admin;$2a$10$gSAhZrxMllrbgj/kkK9UceBPpChGWJA7SYIb1Mqo.n5aNLq1/oRrC;Nguyễn Văn;An;admin@hospital.vn;;true;vi;system;system
+2;user;$2a$10$gSAhZrxMllrbgj/kkK9UceBPpChGWJA7SYIb1Mqo.n5aNLq1/oRrC;Trần Thị;Bình;user@hospital.vn;;true;vi;system;system
+3;assetmgr;$2a$10$gSAhZrxMllrbgj/kkK9UceBPpChGWJA7SYIb1Mqo.n5aNLq1/oRrC;Nguyễn Minh;Tuấn;assetmgr@hospital.vn;;true;vi;system;system
+4;nurse_cc;$2a$10$gSAhZrxMllrbgj/kkK9UceBPpChGWJA7SYIb1Mqo.n5aNLq1/oRrC;Trần Thị;Lan;nurse_cc@hospital.vn;;true;vi;system;system
+5;tech_img;$2a$10$gSAhZrxMllrbgj/kkK9UceBPpChGWJA7SYIb1Mqo.n5aNLq1/oRrC;Lê Văn;Hùng;tech_img@hospital.vn;;true;vi;system;system
+6;maint;$2a$10$gSAhZrxMllrbgj/kkK9UceBPpChGWJA7SYIb1Mqo.n5aNLq1/oRrC;Phạm Đức;Anh;maint@hospital.vn;;true;vi;system;system
+7;auditor;$2a$10$gSAhZrxMllrbgj/kkK9UceBPpChGWJA7SYIb1Mqo.n5aNLq1/oRrC;Hoàng Thị;Mai;auditor@hospital.vn;;true;vi;system;system

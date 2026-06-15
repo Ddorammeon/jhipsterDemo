@@ -1,0 +1,173 @@
+<div>
+  <h2 id="page-heading" data-cy="TransferRecordHeading">
+    <span jhiTranslate="hospitalAssetApp.transferRecord.home.title">Transfer Records</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="hospitalAssetApp.transferRecord.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-transfer-record"
+        [routerLink]="['/transfer-record/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="hospitalAssetApp.transferRecord.home.createLabel">Thêm mới một Transfer Record</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  <jhi-filter [filters]="filters" />
+
+  @if (transferRecords().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="hospitalAssetApp.transferRecord.home.notFound">No Transfer Records found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="transferDate">
+              <div class="d-flex">
+                <span jhiTranslate="hospitalAssetApp.transferRecord.transferDate">Transfer Date</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="note">
+              <div class="d-flex">
+                <span jhiTranslate="hospitalAssetApp.transferRecord.note">Note</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="asset.code">
+              <div class="d-flex">
+                <span jhiTranslate="hospitalAssetApp.transferRecord.asset">Asset</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fromDepartment.name">
+              <div class="d-flex">
+                <span jhiTranslate="hospitalAssetApp.transferRecord.fromDepartment">From Department</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="toDepartment.name">
+              <div class="d-flex">
+                <span jhiTranslate="hospitalAssetApp.transferRecord.toDepartment">To Department</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="handledBy.fullName">
+              <div class="d-flex">
+                <span jhiTranslate="hospitalAssetApp.transferRecord.handledBy">Handled By</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (transferRecord of transferRecords(); track trackId(transferRecord)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/transfer-record', transferRecord.id, 'view']">{{ transferRecord.id }}</a>
+              </td>
+              <td>{{ transferRecord.transferDate | formatMediumDate }}</td>
+              <td>{{ transferRecord.note }}</td>
+              <td>
+                @if (transferRecord.asset) {
+                  <div>
+                    <a [routerLink]="['/asset', transferRecord.asset.id, 'view']">{{ transferRecord.asset.code }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (transferRecord.fromDepartment) {
+                  <div>
+                    <a [routerLink]="['/department', transferRecord.fromDepartment.id, 'view']">{{ transferRecord.fromDepartment.name }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (transferRecord.toDepartment) {
+                  <div>
+                    <a [routerLink]="['/department', transferRecord.toDepartment.id, 'view']">{{ transferRecord.toDepartment.name }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (transferRecord.handledBy) {
+                  <div>
+                    <a [routerLink]="['/employee', transferRecord.handledBy.id, 'view']">{{ transferRecord.handledBy.fullName }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a
+                    [routerLink]="['/transfer-record', transferRecord.id, 'view']"
+                    class="btn btn-info btn-sm"
+                    data-cy="entityDetailsButton"
+                  >
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Xem</span>
+                  </a>
+
+                  <a
+                    [routerLink]="['/transfer-record', transferRecord.id, 'edit']"
+                    class="btn btn-primary btn-sm"
+                    data-cy="entityEditButton"
+                  >
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Sửa</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(transferRecord)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Xóa</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (transferRecords().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page, totalItems, itemsPerPage }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        ></ngb-pagination>
+      </div>
+    </div>
+  }
+</div>

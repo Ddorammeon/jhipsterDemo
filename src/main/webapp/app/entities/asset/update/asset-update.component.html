@@ -1,0 +1,304 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-asset-heading" data-cy="AssetCreateUpdateHeading" jhiTranslate="hospitalAssetApp.asset.home.createOrEditLabel">
+        Thêm mới hoặc cập nhật Asset
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="hospitalAssetApp.asset.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let codeRef = editForm.get('code')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_code" jhiTranslate="hospitalAssetApp.asset.code">Code</label>
+          <input type="text" class="form-control" name="code" id="field_code" data-cy="code" formControlName="code" />
+          @if (codeRef.invalid && (codeRef.dirty || codeRef.touched)) {
+            <div>
+              @if (editForm.get('code')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Trường này bắt buộc phải nhập.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let nameRef = editForm.get('name')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_name" jhiTranslate="hospitalAssetApp.asset.name">Name</label>
+          <input type="text" class="form-control" name="name" id="field_name" data-cy="name" formControlName="name" />
+          @if (nameRef.invalid && (nameRef.dirty || nameRef.touched)) {
+            <div>
+              @if (editForm.get('name')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Trường này bắt buộc phải nhập.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let serialNumberRef = editForm.get('serialNumber')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_serialNumber" jhiTranslate="hospitalAssetApp.asset.serialNumber">Serial Number</label>
+          <input
+            type="text"
+            class="form-control"
+            name="serialNumber"
+            id="field_serialNumber"
+            data-cy="serialNumber"
+            formControlName="serialNumber"
+          />
+          @if (serialNumberRef.invalid && (serialNumberRef.dirty || serialNumberRef.touched)) {
+            <div></div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_model" jhiTranslate="hospitalAssetApp.asset.model">Model</label>
+          <input type="text" class="form-control" name="model" id="field_model" data-cy="model" formControlName="model" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_purchaseDate" jhiTranslate="hospitalAssetApp.asset.purchaseDate">Purchase Date</label>
+          <div class="input-group">
+            <input
+              id="field_purchaseDate"
+              data-cy="purchaseDate"
+              type="text"
+              class="form-control"
+              name="purchaseDate"
+              ngbDatepicker
+              #purchaseDateDp="ngbDatepicker"
+              formControlName="purchaseDate"
+            />
+            <button type="button" class="btn btn-secondary" (click)="purchaseDateDp.toggle()">
+              <fa-icon icon="calendar-alt"></fa-icon>
+            </button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_warrantyUntil" jhiTranslate="hospitalAssetApp.asset.warrantyUntil">Warranty Until</label>
+          <div class="input-group">
+            <input
+              id="field_warrantyUntil"
+              data-cy="warrantyUntil"
+              type="text"
+              class="form-control"
+              name="warrantyUntil"
+              ngbDatepicker
+              #warrantyUntilDp="ngbDatepicker"
+              formControlName="warrantyUntil"
+            />
+            <button type="button" class="btn btn-secondary" (click)="warrantyUntilDp.toggle()">
+              <fa-icon icon="calendar-alt"></fa-icon>
+            </button>
+          </div>
+        </div>
+
+        @let originalCostRef = editForm.get('originalCost')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_originalCost" jhiTranslate="hospitalAssetApp.asset.originalCost">Original Cost</label>
+          <input
+            type="number"
+            class="form-control"
+            name="originalCost"
+            id="field_originalCost"
+            data-cy="originalCost"
+            formControlName="originalCost"
+          />
+          @if (originalCostRef.invalid && (originalCostRef.dirty || originalCostRef.touched)) {
+            <div>
+              @if (editForm.get('originalCost')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Trường này bắt buộc phải nhập.</small>
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('originalCost')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >Trường này phải là một số.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_currentValue" jhiTranslate="hospitalAssetApp.asset.currentValue">Current Value</label>
+          <input
+            type="number"
+            class="form-control"
+            name="currentValue"
+            id="field_currentValue"
+            data-cy="currentValue"
+            formControlName="currentValue"
+          />
+        </div>
+
+        @let statusRef = editForm.get('status')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_status" jhiTranslate="hospitalAssetApp.asset.status">Status</label>
+          <select class="form-control" name="status" formControlName="status" id="field_status" data-cy="status">
+            <option [ngValue]="null">{{ 'hospitalAssetApp.AssetStatus.null' | translate }}</option>
+            @for (assetStatus of assetStatusValues; track $index) {
+              <option [value]="assetStatus">{{ 'hospitalAssetApp.AssetStatus.' + assetStatus | translate }}</option>
+            }
+          </select>
+          @if (statusRef.invalid && (statusRef.dirty || statusRef.touched)) {
+            <div>
+              @if (editForm.get('status')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Trường này bắt buộc phải nhập.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_note" jhiTranslate="hospitalAssetApp.asset.note">Note</label>
+          <textarea class="form-control" name="note" id="field_note" data-cy="note" formControlName="note"></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_category" jhiTranslate="hospitalAssetApp.asset.category">Category</label>
+          <select
+            class="form-control"
+            id="field_category"
+            data-cy="category"
+            name="category"
+            formControlName="category"
+            [compareWith]="compareAssetCategory"
+          >
+            @if (!editForm.get('category')!.value) {
+              <option [ngValue]="null" selected></option>
+            }
+            @for (assetCategoryOption of assetCategoriesSharedCollection; track $index) {
+              <option [ngValue]="assetCategoryOption">{{ assetCategoryOption.name }}</option>
+            }
+          </select>
+        </div>
+        @if (editForm.get(['category'])!.invalid && (editForm.get(['category'])!.dirty || editForm.get(['category'])!.touched)) {
+          <div>
+            @if (editForm.get(['category'])?.errors?.required) {
+              <small class="form-text text-danger" jhiTranslate="entity.validation.required">Trường này bắt buộc phải nhập.</small>
+            }
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_department" jhiTranslate="hospitalAssetApp.asset.department">Department</label>
+          <select
+            class="form-control"
+            id="field_department"
+            data-cy="department"
+            name="department"
+            formControlName="department"
+            [compareWith]="compareDepartment"
+          >
+            @if (!editForm.get('department')!.value) {
+              <option [ngValue]="null" selected></option>
+            }
+            @for (departmentOption of departmentsSharedCollection; track $index) {
+              <option [ngValue]="departmentOption">{{ departmentOption.name }}</option>
+            }
+          </select>
+        </div>
+        @if (editForm.get(['department'])!.invalid && (editForm.get(['department'])!.dirty || editForm.get(['department'])!.touched)) {
+          <div>
+            @if (editForm.get(['department'])?.errors?.required) {
+              <small class="form-text text-danger" jhiTranslate="entity.validation.required">Trường này bắt buộc phải nhập.</small>
+            }
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_location" jhiTranslate="hospitalAssetApp.asset.location">Location</label>
+          <select
+            class="form-control"
+            id="field_location"
+            data-cy="location"
+            name="location"
+            formControlName="location"
+            [compareWith]="compareLocation"
+          >
+            <option [ngValue]="null"></option>
+            @for (locationOption of locationsSharedCollection; track $index) {
+              <option [ngValue]="locationOption">{{ locationOption.name }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_supplier" jhiTranslate="hospitalAssetApp.asset.supplier">Supplier</label>
+          <select
+            class="form-control"
+            id="field_supplier"
+            data-cy="supplier"
+            name="supplier"
+            formControlName="supplier"
+            [compareWith]="compareSupplier"
+          >
+            <option [ngValue]="null"></option>
+            @for (supplierOption of suppliersSharedCollection; track $index) {
+              <option [ngValue]="supplierOption">{{ supplierOption.name }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_manufacturer" jhiTranslate="hospitalAssetApp.asset.manufacturer">Manufacturer</label>
+          <select
+            class="form-control"
+            id="field_manufacturer"
+            data-cy="manufacturer"
+            name="manufacturer"
+            formControlName="manufacturer"
+            [compareWith]="compareManufacturer"
+          >
+            <option [ngValue]="null"></option>
+            @for (manufacturerOption of manufacturersSharedCollection; track $index) {
+              <option [ngValue]="manufacturerOption">{{ manufacturerOption.name }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_countryOfOrigin" jhiTranslate="hospitalAssetApp.asset.countryOfOrigin"
+            >Country Of Origin</label
+          >
+          <select
+            class="form-control"
+            id="field_countryOfOrigin"
+            data-cy="countryOfOrigin"
+            name="countryOfOrigin"
+            formControlName="countryOfOrigin"
+            [compareWith]="compareCountryOfOrigin"
+          >
+            <option [ngValue]="null"></option>
+            @for (countryOfOriginOption of countryOfOriginsSharedCollection; track $index) {
+              <option [ngValue]="countryOfOriginOption">{{ countryOfOriginOption.name }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Hủy</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Lưu</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

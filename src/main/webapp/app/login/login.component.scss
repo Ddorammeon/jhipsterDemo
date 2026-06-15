@@ -1,0 +1,55 @@
+@import '../../content/scss/bootstrap-variables';
+
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem 1rem;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 2rem;
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+
+  fa-icon {
+    font-size: 2.5rem;
+    color: $primary;
+  }
+
+  h1 {
+    font-size: 1.35rem;
+    margin: 0;
+  }
+
+  p {
+    margin: 0.15rem 0 0;
+    color: $secondary;
+    font-size: 0.85rem;
+  }
+}
+
+.login-demo {
+  border-top: 1px solid rgba($dark, 0.08);
+  padding-top: 1rem;
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  color: $secondary;
+
+  code {
+    color: $primary;
+    font-weight: 600;
+  }
+}

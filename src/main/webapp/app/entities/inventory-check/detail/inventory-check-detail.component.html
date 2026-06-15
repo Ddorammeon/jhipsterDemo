@@ -1,0 +1,70 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (inventoryCheck(); as inventoryCheckRef) {
+      <div>
+        <h2 data-cy="inventoryCheckDetailsHeading">
+          <span jhiTranslate="hospitalAssetApp.inventoryCheck.detail.title">Inventory Check</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ inventoryCheckRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.inventoryCheck.checkDate">Check Date</span></dt>
+          <dd>
+            <span>{{ inventoryCheckRef.checkDate | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.inventoryCheck.result">Result</span></dt>
+          <dd>
+            <span [jhiTranslate]="'hospitalAssetApp.InventoryResult.' + (inventoryCheckRef.result ?? 'null')">{{
+              { null: '', MATCHED: 'MATCHED', MISSING: 'MISSING', DAMAGED: 'DAMAGED', EXTRA: 'EXTRA' }[inventoryCheckRef.result ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.inventoryCheck.note">Note</span></dt>
+          <dd>
+            <span>{{ inventoryCheckRef.note }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.inventoryCheck.asset">Asset</span></dt>
+          <dd>
+            @if (inventoryCheck()!.asset) {
+              <div>
+                <a [routerLink]="['/asset', inventoryCheck()!.asset?.id, 'view']">{{ inventoryCheckRef.asset?.code }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.inventoryCheck.department">Department</span></dt>
+          <dd>
+            @if (inventoryCheck()!.department) {
+              <div>
+                <a [routerLink]="['/department', inventoryCheck()!.department?.id, 'view']">{{ inventoryCheckRef.department?.name }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.inventoryCheck.checkedBy">Checked By</span></dt>
+          <dd>
+            @if (inventoryCheck()!.checkedBy) {
+              <div>
+                <a [routerLink]="['/employee', inventoryCheck()!.checkedBy?.id, 'view']">{{ inventoryCheckRef.checkedBy?.fullName }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Quay lại</span>
+        </button>
+
+        <button type="button" [routerLink]="['/inventory-check', inventoryCheckRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Sửa</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

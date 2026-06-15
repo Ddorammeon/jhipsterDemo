@@ -1,0 +1,52 @@
+{
+  "home": {
+    "title": "Hệ thống quản lý tài sản bệnh viện",
+    "subtitle": "Bảng điều khiển vận hành",
+    "logged": {
+      "message": "Xin chào, {{username}}."
+    },
+    "guest": {
+      "title": "Hệ thống quản lý tài sản bệnh viện",
+      "subtitle": "Theo dõi thiết bị y tế, bảo trì, điều chuyển và kiểm kê tài sản theo từng khoa phòng.",
+      "demoAccounts": "Tài khoản demo (mật khẩu: admin):",
+      "features": {
+        "title": "Chức năng chính",
+        "assets": "Quản lý tài sản & thiết bị",
+        "maintenance": "Lịch bảo trì & sửa chữa",
+        "transfer": "Điều chuyển giữa khoa",
+        "inventory": "Kiểm kê định kỳ"
+      }
+    },
+    "dashboard": {
+      "title": "Bảng điều khiển vận hành",
+      "subtitle": "Tổng quan tài sản, cảnh báo và việc cần xử lý hôm nay",
+      "loading": "Đang tải dữ liệu...",
+      "stats": {
+        "total": "Tổng tài sản",
+        "inUse": "Đang sử dụng",
+        "maintenance": "Bảo trì",
+        "broken": "Hỏng / lỗi",
+        "available": "Sẵn sàng"
+      },
+      "quickActions": "Thao tác nhanh",
+      "action": {
+        "newAsset": "Thêm tài sản",
+        "newService": "Ghi nhận bảo trì",
+        "newTransfer": "Điều chuyển",
+        "newInventory": "Kiểm kê"
+      },
+      "permissions": "Quyền & phạm vi",
+      "role": "Vai trò hệ thống",
+      "department": "Khoa phòng chính",
+      "accessibleDepartments": "Khoa được phép truy cập",
+      "alerts": "Cảnh báo & cần xử lý",
+      "noAlerts": "Không có cảnh báo khẩn cấp. Hệ thống hoạt động bình thường.",
+      "brokenAsset": "Thiết bị hỏng",
+      "maintenanceAsset": "Đang bảo trì",
+      "inventoryIssue": "Sai lệch kiểm kê",
+      "recentServices": "Bảo trì gần đây",
+      "viewAll": "Xem tất cả",
+      "noServices": "Chưa có bản ghi bảo trì."
+    }
+  }
+}

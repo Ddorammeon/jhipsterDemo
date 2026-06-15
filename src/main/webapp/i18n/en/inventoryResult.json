@@ -1,0 +1,11 @@
+{
+  "hospitalAssetApp": {
+    "InventoryResult": {
+      "null": "",
+      "MATCHED": "MATCHED",
+      "MISSING": "MISSING",
+      "DAMAGED": "DAMAGED",
+      "EXTRA": "EXTRA"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (manufacturer(); as manufacturerRef) {
+      <div>
+        <h2 data-cy="manufacturerDetailsHeading"><span jhiTranslate="hospitalAssetApp.manufacturer.detail.title">Manufacturer</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ manufacturerRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.manufacturer.code">Code</span></dt>
+          <dd>
+            <span>{{ manufacturerRef.code }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.manufacturer.name">Name</span></dt>
+          <dd>
+            <span>{{ manufacturerRef.name }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.manufacturer.phone">Phone</span></dt>
+          <dd>
+            <span>{{ manufacturerRef.phone }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.manufacturer.email">Email</span></dt>
+          <dd>
+            <span>{{ manufacturerRef.email }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.manufacturer.address">Address</span></dt>
+          <dd>
+            <span>{{ manufacturerRef.address }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.manufacturer.website">Website</span></dt>
+          <dd>
+            <span>{{ manufacturerRef.website }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Quay lại</span>
+        </button>
+
+        <button type="button" [routerLink]="['/manufacturer', manufacturerRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Sửa</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

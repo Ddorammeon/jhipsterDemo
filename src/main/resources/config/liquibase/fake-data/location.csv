@@ -1,0 +1,11 @@
+id;code;name;building;floor;room;description
+1;KCC-P1;Phòng cấp cứu 1;Nhà A;1;P101;../fake-data/blob/hipster.txt
+2;KCC-P2;Phòng hồi sức cấp cứu;Nhà A;1;P102;../fake-data/blob/hipster.txt
+3;NOI-P3;Phòng nội khoa 301;Nhà A;3;P301;../fake-data/blob/hipster.txt
+4;NGOAI-PT;Phòng phẫu thuật 1;Nhà A;4;PT01;../fake-data/blob/hipster.txt
+5;CDHA-XQ;Phòng X-quang;Nhà B;2;XQ01;../fake-data/blob/hipster.txt
+6;CDHA-CT;Phòng CT Scanner;Nhà B;2;CT01;../fake-data/blob/hipster.txt
+7;CDHA-SA;Phòng siêu âm;Nhà B;2;SA01;../fake-data/blob/hipster.txt
+8;QLTS-KHO;Kho tài sản trung tâm;Nhà HC;1;K01;../fake-data/blob/hipster.txt
+9;CNTT-SRV;Phòng máy chủ;Nhà HC;2;SRV01;../fake-data/blob/hipster.txt
+10;DUOC-KHO;Kho dược chính;Nhà C;1;D01;../fake-data/blob/hipster.txt

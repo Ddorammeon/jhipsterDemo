@@ -1,0 +1,40 @@
+{
+  "hospitalAssetApp": {
+    "asset": {
+      "home": {
+        "title": "Danh sách tài sản",
+        "subtitle": "Quản lý thiết bị y tế và tài sản theo khoa phòng",
+        "refreshListLabel": "Làm mới",
+        "createLabel": "Thêm tài sản",
+        "createOrEditLabel": "Thêm mới hoặc cập nhật tài sản",
+        "notFound": "Không tìm thấy tài sản nào"
+      },
+      "created": "Một Asset mới được tạo với định danh {{ param }}",
+      "updated": "Một Asset cập nhật với định danh {{ param }}",
+      "deleted": "Một Asset đã xóa với định danh {{ param }}",
+      "delete": {
+        "question": "Bạn có chắc là muốn xóa Asset {{ id }}?"
+      },
+      "detail": {
+        "title": "Asset"
+      },
+      "id": "ID",
+      "code": "Code",
+      "name": "Name",
+      "serialNumber": "Serial Number",
+      "model": "Model",
+      "purchaseDate": "Purchase Date",
+      "warrantyUntil": "Warranty Until",
+      "originalCost": "Original Cost",
+      "currentValue": "Current Value",
+      "status": "Status",
+      "note": "Note",
+      "category": "Category",
+      "department": "Department",
+      "location": "Location",
+      "supplier": "Supplier",
+      "manufacturer": "Manufacturer",
+      "countryOfOrigin": "Country Of Origin"
+    }
+  }
+}

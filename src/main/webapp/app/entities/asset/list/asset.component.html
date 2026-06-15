@@ -1,0 +1,262 @@
+<div class="page-panel">
+  <div id="page-heading" data-cy="AssetHeading">
+    <div>
+      <h2 class="page-title" jhiTranslate="hospitalAssetApp.asset.home.title">Danh sách tài sản</h2>
+      <p class="page-subtitle" jhiTranslate="hospitalAssetApp.asset.home.subtitle">Quản lý thiết bị y tế và tài sản theo khoa phòng</p>
+    </div>
+
+    <div class="d-flex gap-2">
+      <button class="btn btn-outline-primary" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="hospitalAssetApp.asset.home.refreshListLabel">Làm mới</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-asset"
+        [routerLink]="['/asset/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="hospitalAssetApp.asset.home.createLabel">Thêm tài sản</span>
+      </button>
+    </div>
+  </div>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  <jhi-filter [filters]="filters" />
+
+  @if (assets().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="hospitalAssetApp.asset.home.notFound">No Assets found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="code">
+              <div class="d-flex">
+                <span jhiTranslate="hospitalAssetApp.asset.code">Code</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="name">
+              <div class="d-flex">
+                <span jhiTranslate="hospitalAssetApp.asset.name">Name</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="serialNumber">
+              <div class="d-flex">
+                <span jhiTranslate="hospitalAssetApp.asset.serialNumber">Serial Number</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="model">
+              <div class="d-flex">
+                <span jhiTranslate="hospitalAssetApp.asset.model">Model</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="purchaseDate">
+              <div class="d-flex">
+                <span jhiTranslate="hospitalAssetApp.asset.purchaseDate">Purchase Date</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="warrantyUntil">
+              <div class="d-flex">
+                <span jhiTranslate="hospitalAssetApp.asset.warrantyUntil">Warranty Until</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="originalCost">
+              <div class="d-flex">
+                <span jhiTranslate="hospitalAssetApp.asset.originalCost">Original Cost</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="currentValue">
+              <div class="d-flex">
+                <span jhiTranslate="hospitalAssetApp.asset.currentValue">Current Value</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="status">
+              <div class="d-flex">
+                <span jhiTranslate="hospitalAssetApp.asset.status">Status</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="note">
+              <div class="d-flex">
+                <span jhiTranslate="hospitalAssetApp.asset.note">Note</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="category.name">
+              <div class="d-flex">
+                <span jhiTranslate="hospitalAssetApp.asset.category">Category</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="department.name">
+              <div class="d-flex">
+                <span jhiTranslate="hospitalAssetApp.asset.department">Department</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="location.name">
+              <div class="d-flex">
+                <span jhiTranslate="hospitalAssetApp.asset.location">Location</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="supplier.name">
+              <div class="d-flex">
+                <span jhiTranslate="hospitalAssetApp.asset.supplier">Supplier</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="manufacturer.name">
+              <div class="d-flex">
+                <span jhiTranslate="hospitalAssetApp.asset.manufacturer">Manufacturer</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="countryOfOrigin.name">
+              <div class="d-flex">
+                <span jhiTranslate="hospitalAssetApp.asset.countryOfOrigin">Country Of Origin</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (asset of assets(); track trackId(asset)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/asset', asset.id, 'view']">{{ asset.id }}</a>
+              </td>
+              <td>{{ asset.code }}</td>
+              <td>{{ asset.name }}</td>
+              <td>{{ asset.serialNumber }}</td>
+              <td>{{ asset.model }}</td>
+              <td>{{ asset.purchaseDate | formatMediumDate }}</td>
+              <td>{{ asset.warrantyUntil | formatMediumDate }}</td>
+              <td>{{ asset.originalCost }}</td>
+              <td>{{ asset.currentValue }}</td>
+              <td>
+                <span [class]="statusClass(asset.status)" [jhiTranslate]="'hospitalAssetApp.AssetStatus.' + (asset.status ?? 'null')">
+                  {{ asset.status }}
+                </span>
+              </td>
+              <td class="text-truncate" style="max-width: 150px">{{ asset.note }}</td>
+              <td>
+                @if (asset.category) {
+                  <div>
+                    <a [routerLink]="['/asset-category', asset.category.id, 'view']">{{ asset.category.name }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (asset.department) {
+                  <div>
+                    <a [routerLink]="['/department', asset.department.id, 'view']">{{ asset.department.name }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (asset.location) {
+                  <div>
+                    <a [routerLink]="['/location', asset.location.id, 'view']">{{ asset.location.name }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (asset.supplier) {
+                  <div>
+                    <a [routerLink]="['/supplier', asset.supplier.id, 'view']">{{ asset.supplier.name }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (asset.manufacturer) {
+                  <div>
+                    <a [routerLink]="['/manufacturer', asset.manufacturer.id, 'view']">{{ asset.manufacturer.name }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (asset.countryOfOrigin) {
+                  <div>
+                    <a [routerLink]="['/country-of-origin', asset.countryOfOrigin.id, 'view']">{{ asset.countryOfOrigin.name }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/asset', asset.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Xem</span>
+                  </a>
+
+                  <a [routerLink]="['/asset', asset.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Sửa</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(asset)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Xóa</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (assets().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page, totalItems, itemsPerPage }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        ></ngb-pagination>
+      </div>
+    </div>
+  }
+</div>

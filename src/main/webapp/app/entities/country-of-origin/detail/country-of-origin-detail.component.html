@@ -1,0 +1,40 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (countryOfOrigin(); as countryOfOriginRef) {
+      <div>
+        <h2 data-cy="countryOfOriginDetailsHeading">
+          <span jhiTranslate="hospitalAssetApp.countryOfOrigin.detail.title">Country Of Origin</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ countryOfOriginRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.countryOfOrigin.code">Code</span></dt>
+          <dd>
+            <span>{{ countryOfOriginRef.code }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.countryOfOrigin.name">Name</span></dt>
+          <dd>
+            <span>{{ countryOfOriginRef.name }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Quay lại</span>
+        </button>
+
+        <button type="button" [routerLink]="['/country-of-origin', countryOfOriginRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Sửa</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,9 @@
+id;code;name;description
+1;TBYT-CD;Thiết bị chẩn đoán;../fake-data/blob/hipster.txt
+2;TBYT-TT;Thiết bị theo dõi;../fake-data/blob/hipster.txt
+3;TBYT-HT;Thiết bị hỗ trợ sự sống;../fake-data/blob/hipster.txt
+4;TBYT-GN;Giường và nội thất y tế;../fake-data/blob/hipster.txt
+5;TBYT-PT;Dụng cụ phẫu thuật;../fake-data/blob/hipster.txt
+6;TBYT-XN;Thiết bị xét nghiệm;../fake-data/blob/hipster.txt
+7;TBYT-IT;Thiết bị CNTT;../fake-data/blob/hipster.txt
+8;TBYT-KH;Khác;../fake-data/blob/hipster.txt

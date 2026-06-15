@@ -1,0 +1,31 @@
+{
+  "hospitalAssetApp": {
+    "assetServiceRecord": {
+      "home": {
+        "title": "Asset Service Records",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Asset Service Record",
+        "createOrEditLabel": "Create or edit a Asset Service Record",
+        "notFound": "No Asset Service Records found"
+      },
+      "created": "A new Asset Service Record is created with identifier {{ param }}",
+      "updated": "A Asset Service Record is updated with identifier {{ param }}",
+      "deleted": "A Asset Service Record is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Asset Service Record {{ id }}?"
+      },
+      "detail": {
+        "title": "Asset Service Record"
+      },
+      "id": "ID",
+      "serviceDate": "Service Date",
+      "type": "Type",
+      "description": "Description",
+      "cost": "Cost",
+      "nextServiceDate": "Next Service Date",
+      "warrantyClaim": "Warranty Claim",
+      "asset": "Asset",
+      "performedBy": "Performed By"
+    }
+  }
+}

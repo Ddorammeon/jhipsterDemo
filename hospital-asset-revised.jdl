@@ -1,0 +1,167 @@
+application {
+  config {
+    baseName hospitalAsset
+    applicationType monolith
+    authenticationType jwt
+    prodDatabaseType mysql
+    devDatabaseType mysql
+    databaseType sql
+    clientFramework angular
+    buildTool maven
+    enableTranslation true
+    nativeLanguage vi
+    languages [vi, en]
+  }
+  entities *
+}
+
+entity Department {
+  code String required unique
+  name String required
+  location String
+  description TextBlob
+}
+
+entity AssetCategory {
+  code String required unique
+  name String required
+  description TextBlob
+}
+
+entity CountryOfOrigin {
+  code String required unique
+  name String required
+}
+
+entity Manufacturer {
+  code String required unique
+  name String required
+  phone String
+  email String
+  address String
+  website String
+}
+
+entity Supplier {
+  code String required unique
+  name String required
+  taxCode String unique
+  phone String
+  email String
+  address String
+  website String
+}
+
+entity Location {
+  code String required unique
+  name String required
+  building String
+  floor String
+  room String
+  description TextBlob
+}
+
+entity Position {
+  code String required unique
+  name String required
+  description TextBlob
+}
+
+entity Employee {
+  code String required unique
+  fullName String required
+  phone String
+  email String unique
+  employeeCode String required unique
+  status EmployeeStatus required
+  note TextBlob
+}
+
+entity Asset {
+  code String required unique
+  name String required
+  serialNumber String unique
+  model String
+  purchaseDate LocalDate
+  warrantyUntil LocalDate
+  originalCost BigDecimal required
+  currentValue BigDecimal
+  status AssetStatus required
+  note TextBlob
+}
+
+entity AssetServiceRecord {
+  serviceDate LocalDate required
+  type ServiceRecordType required
+  description TextBlob
+  cost BigDecimal
+  nextServiceDate LocalDate
+  warrantyClaim Boolean
+}
+
+entity TransferRecord {
+  transferDate LocalDate required
+  note TextBlob
+}
+
+entity InventoryCheck {
+  checkDate LocalDate required
+  result InventoryResult required
+  note TextBlob
+}
+
+enum AssetStatus {
+  AVAILABLE, IN_USE, MAINTENANCE, BROKEN, DISPOSED
+}
+
+enum EmployeeStatus {
+  ACTIVE, INACTIVE, ON_LEAVE
+}
+
+enum ServiceRecordType {
+  MAINTENANCE, REPAIR, WARRANTY
+}
+
+enum InventoryResult {
+  MATCHED, MISSING, DAMAGED, EXTRA
+}
+
+relationship OneToOne {
+  Employee{user(login) required} to User with builtInEntity
+}
+
+relationship ManyToMany {
+  Employee{accessibleDepartments(name)} to Department{accessibleByEmployees}
+}
+
+relationship ManyToOne {
+  Employee{department(name) required} to Department
+  Employee{position(name) required} to Position
+
+  Asset{category(name) required} to AssetCategory
+  Asset{department(name) required} to Department
+  Asset{location(name)} to Location
+  Asset{supplier(name)} to Supplier
+  Asset{manufacturer(name)} to Manufacturer
+  Asset{countryOfOrigin(name)} to CountryOfOrigin
+
+  AssetServiceRecord{asset(code) required} to Asset
+  AssetServiceRecord{performedBy(fullName) required} to Employee
+
+  TransferRecord{asset(code) required} to Asset
+  TransferRecord{fromDepartment(name) required} to Department
+  TransferRecord{toDepartment(name) required} to Department
+  TransferRecord{handledBy(fullName) required} to Employee
+
+  InventoryCheck{asset(code) required} to Asset
+  InventoryCheck{department(name) required} to Department
+  InventoryCheck{checkedBy(fullName) required} to Employee
+}
+
+paginate Employee, Asset, AssetServiceRecord, TransferRecord, InventoryCheck with pagination
+
+service Department, AssetCategory, CountryOfOrigin, Manufacturer, Supplier, Location, Position, Employee, Asset, AssetServiceRecord, TransferRecord, InventoryCheck with serviceClass
+
+dto Department, AssetCategory, CountryOfOrigin, Manufacturer, Supplier, Location, Position, Employee, Asset, AssetServiceRecord, TransferRecord, InventoryCheck with mapstruct
+
+filter Department, AssetCategory, CountryOfOrigin, Manufacturer, Supplier, Location, Position, Employee, Asset, AssetServiceRecord, TransferRecord, InventoryCheck

@@ -1,0 +1,9 @@
+id;code;name;location;description
+1;KCC;Khoa Cấp cứu;Tầng 1 - Nhà A - Khu điều trị;../fake-data/blob/hipster.txt
+2;NOI;Khoa Nội;Tầng 3 - Nhà A;../fake-data/blob/hipster.txt
+3;NGOAI;Khoa Ngoại;Tầng 4 - Nhà A;../fake-data/blob/hipster.txt
+4;CDHA;Khoa Chẩn đoán hình ảnh;Tầng 2 - Nhà B;../fake-data/blob/hipster.txt
+5;QLTS;Phòng Quản lý tài sản;Tầng 1 - Nhà Hành chính;../fake-data/blob/hipster.txt
+6;DUOC;Kho Dược;Tầng 1 - Nhà C;../fake-data/blob/hipster.txt
+7;CNTT;Phòng CNTT & Thiết bị y tế;Tầng 2 - Nhà Hành chính;../fake-data/blob/hipster.txt
+8;HC;Phòng Hành chính;Tầng 3 - Nhà Hành chính;../fake-data/blob/hipster.txt

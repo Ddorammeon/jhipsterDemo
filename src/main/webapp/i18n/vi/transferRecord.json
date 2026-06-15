@@ -1,0 +1,29 @@
+{
+  "hospitalAssetApp": {
+    "transferRecord": {
+      "home": {
+        "title": "Transfer Records",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Thêm mới một Transfer Record",
+        "createOrEditLabel": "Thêm mới hoặc cập nhật Transfer Record",
+        "notFound": "No Transfer Records found"
+      },
+      "created": "Một Transfer Record mới được tạo với định danh {{ param }}",
+      "updated": "Một Transfer Record cập nhật với định danh {{ param }}",
+      "deleted": "Một Transfer Record đã xóa với định danh {{ param }}",
+      "delete": {
+        "question": "Bạn có chắc là muốn xóa Transfer Record {{ id }}?"
+      },
+      "detail": {
+        "title": "Transfer Record"
+      },
+      "id": "ID",
+      "transferDate": "Transfer Date",
+      "note": "Note",
+      "asset": "Asset",
+      "fromDepartment": "From Department",
+      "toDepartment": "To Department",
+      "handledBy": "Handled By"
+    }
+  }
+}

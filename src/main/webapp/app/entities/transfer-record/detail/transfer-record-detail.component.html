@@ -1,0 +1,74 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (transferRecord(); as transferRecordRef) {
+      <div>
+        <h2 data-cy="transferRecordDetailsHeading">
+          <span jhiTranslate="hospitalAssetApp.transferRecord.detail.title">Transfer Record</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ transferRecordRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.transferRecord.transferDate">Transfer Date</span></dt>
+          <dd>
+            <span>{{ transferRecordRef.transferDate | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.transferRecord.note">Note</span></dt>
+          <dd>
+            <span>{{ transferRecordRef.note }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.transferRecord.asset">Asset</span></dt>
+          <dd>
+            @if (transferRecord()!.asset) {
+              <div>
+                <a [routerLink]="['/asset', transferRecord()!.asset?.id, 'view']">{{ transferRecordRef.asset?.code }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.transferRecord.fromDepartment">From Department</span></dt>
+          <dd>
+            @if (transferRecord()!.fromDepartment) {
+              <div>
+                <a [routerLink]="['/department', transferRecord()!.fromDepartment?.id, 'view']">{{
+                  transferRecordRef.fromDepartment?.name
+                }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.transferRecord.toDepartment">To Department</span></dt>
+          <dd>
+            @if (transferRecord()!.toDepartment) {
+              <div>
+                <a [routerLink]="['/department', transferRecord()!.toDepartment?.id, 'view']">{{ transferRecordRef.toDepartment?.name }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.transferRecord.handledBy">Handled By</span></dt>
+          <dd>
+            @if (transferRecord()!.handledBy) {
+              <div>
+                <a [routerLink]="['/employee', transferRecord()!.handledBy?.id, 'view']">{{ transferRecordRef.handledBy?.fullName }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Quay lại</span>
+        </button>
+
+        <button type="button" [routerLink]="['/transfer-record', transferRecordRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Sửa</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

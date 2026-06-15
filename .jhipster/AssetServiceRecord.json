@@ -1,0 +1,59 @@
+{
+  "annotations": {
+    "changelogDate": "20260614121608"
+  },
+  "applications": ["hospitalAsset"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "serviceDate",
+      "fieldType": "LocalDate",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "type",
+      "fieldType": "ServiceRecordType",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "MAINTENANCE,REPAIR,WARRANTY"
+    },
+    {
+      "fieldName": "description",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "cost",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "nextServiceDate",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "warrantyClaim",
+      "fieldType": "Boolean"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "AssetServiceRecord",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "code",
+      "otherEntityName": "asset",
+      "relationshipName": "asset",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "fullName",
+      "otherEntityName": "employee",
+      "relationshipName": "performedBy",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

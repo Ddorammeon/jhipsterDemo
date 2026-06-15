@@ -1,0 +1,11 @@
+id;service_date;type;description;cost;next_service_date;warranty_claim;asset_id;performed_by_id
+1;2026-05-15;MAINTENANCE;../fake-data/blob/hipster.txt;15000000;2026-11-15;false;3;6
+2;2026-05-20;REPAIR;../fake-data/blob/hipster.txt;45000000;2026-08-20;true;5;6
+3;2026-05-25;MAINTENANCE;../fake-data/blob/hipster.txt;8000000;2026-11-25;false;9;6
+4;2026-06-01;REPAIR;../fake-data/blob/hipster.txt;12000000;2027-06-01;false;13;6
+5;2026-06-05;MAINTENANCE;../fake-data/blob/hipster.txt;5000000;2026-12-05;false;1;6
+6;2026-06-08;WARRANTY;../fake-data/blob/hipster.txt;0;2027-06-08;true;2;5
+7;2026-06-10;MAINTENANCE;../fake-data/blob/hipster.txt;2500000;2026-12-10;false;15;6
+8;2026-04-12;MAINTENANCE;../fake-data/blob/hipster.txt;35000000;2026-10-12;false;4;5
+9;2026-03-18;REPAIR;../fake-data/blob/hipster.txt;18000000;2027-03-18;false;8;6
+10;2026-02-22;MAINTENANCE;../fake-data/blob/hipster.txt;3000000;2026-08-22;false;10;5

@@ -1,0 +1,122 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (asset(); as assetRef) {
+      <div>
+        <h2 data-cy="assetDetailsHeading"><span jhiTranslate="hospitalAssetApp.asset.detail.title">Asset</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ assetRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.asset.code">Code</span></dt>
+          <dd>
+            <span>{{ assetRef.code }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.asset.name">Name</span></dt>
+          <dd>
+            <span>{{ assetRef.name }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.asset.serialNumber">Serial Number</span></dt>
+          <dd>
+            <span>{{ assetRef.serialNumber }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.asset.model">Model</span></dt>
+          <dd>
+            <span>{{ assetRef.model }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.asset.purchaseDate">Purchase Date</span></dt>
+          <dd>
+            <span>{{ assetRef.purchaseDate | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.asset.warrantyUntil">Warranty Until</span></dt>
+          <dd>
+            <span>{{ assetRef.warrantyUntil | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.asset.originalCost">Original Cost</span></dt>
+          <dd>
+            <span>{{ assetRef.originalCost }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.asset.currentValue">Current Value</span></dt>
+          <dd>
+            <span>{{ assetRef.currentValue }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.asset.status">Status</span></dt>
+          <dd>
+            <span [jhiTranslate]="'hospitalAssetApp.AssetStatus.' + (assetRef.status ?? 'null')">{{
+              { null: '', AVAILABLE: 'AVAILABLE', IN_USE: 'IN_USE', MAINTENANCE: 'MAINTENANCE', BROKEN: 'BROKEN', DISPOSED: 'DISPOSED' }[
+                assetRef.status ?? 'null'
+              ]
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.asset.note">Note</span></dt>
+          <dd>
+            <span>{{ assetRef.note }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.asset.category">Category</span></dt>
+          <dd>
+            @if (asset()!.category) {
+              <div>
+                <a [routerLink]="['/asset-category', asset()!.category?.id, 'view']">{{ assetRef.category?.name }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.asset.department">Department</span></dt>
+          <dd>
+            @if (asset()!.department) {
+              <div>
+                <a [routerLink]="['/department', asset()!.department?.id, 'view']">{{ assetRef.department?.name }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.asset.location">Location</span></dt>
+          <dd>
+            @if (asset()!.location) {
+              <div>
+                <a [routerLink]="['/location', asset()!.location?.id, 'view']">{{ assetRef.location?.name }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.asset.supplier">Supplier</span></dt>
+          <dd>
+            @if (asset()!.supplier) {
+              <div>
+                <a [routerLink]="['/supplier', asset()!.supplier?.id, 'view']">{{ assetRef.supplier?.name }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.asset.manufacturer">Manufacturer</span></dt>
+          <dd>
+            @if (asset()!.manufacturer) {
+              <div>
+                <a [routerLink]="['/manufacturer', asset()!.manufacturer?.id, 'view']">{{ assetRef.manufacturer?.name }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.asset.countryOfOrigin">Country Of Origin</span></dt>
+          <dd>
+            @if (asset()!.countryOfOrigin) {
+              <div>
+                <a [routerLink]="['/country-of-origin', asset()!.countryOfOrigin?.id, 'view']">{{ assetRef.countryOfOrigin?.name }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Quay lại</span>
+        </button>
+
+        <button type="button" [routerLink]="['/asset', assetRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Sửa</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

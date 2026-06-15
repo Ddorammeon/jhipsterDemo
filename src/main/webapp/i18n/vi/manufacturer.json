@@ -1,0 +1,29 @@
+{
+  "hospitalAssetApp": {
+    "manufacturer": {
+      "home": {
+        "title": "Manufacturers",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Thêm mới một Manufacturer",
+        "createOrEditLabel": "Thêm mới hoặc cập nhật Manufacturer",
+        "notFound": "No Manufacturers found"
+      },
+      "created": "Một Manufacturer mới được tạo với định danh {{ param }}",
+      "updated": "Một Manufacturer cập nhật với định danh {{ param }}",
+      "deleted": "Một Manufacturer đã xóa với định danh {{ param }}",
+      "delete": {
+        "question": "Bạn có chắc là muốn xóa Manufacturer {{ id }}?"
+      },
+      "detail": {
+        "title": "Manufacturer"
+      },
+      "id": "ID",
+      "code": "Code",
+      "name": "Name",
+      "phone": "Phone",
+      "email": "Email",
+      "address": "Address",
+      "website": "Website"
+    }
+  }
+}

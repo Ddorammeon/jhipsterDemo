@@ -1,0 +1,159 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="jhi-inventory-check-heading"
+        data-cy="InventoryCheckCreateUpdateHeading"
+        jhiTranslate="hospitalAssetApp.inventoryCheck.home.createOrEditLabel"
+      >
+        Thêm mới hoặc cập nhật Inventory Check
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="hospitalAssetApp.inventoryCheck.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let checkDateRef = editForm.get('checkDate')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_checkDate" jhiTranslate="hospitalAssetApp.inventoryCheck.checkDate">Check Date</label>
+          <div class="input-group">
+            <input
+              id="field_checkDate"
+              data-cy="checkDate"
+              type="text"
+              class="form-control"
+              name="checkDate"
+              ngbDatepicker
+              #checkDateDp="ngbDatepicker"
+              formControlName="checkDate"
+            />
+            <button type="button" class="btn btn-secondary" (click)="checkDateDp.toggle()"><fa-icon icon="calendar-alt"></fa-icon></button>
+          </div>
+          @if (checkDateRef.invalid && (checkDateRef.dirty || checkDateRef.touched)) {
+            <div>
+              @if (editForm.get('checkDate')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Trường này bắt buộc phải nhập.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let resultRef = editForm.get('result')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_result" jhiTranslate="hospitalAssetApp.inventoryCheck.result">Result</label>
+          <select class="form-control" name="result" formControlName="result" id="field_result" data-cy="result">
+            <option [ngValue]="null">{{ 'hospitalAssetApp.InventoryResult.null' | translate }}</option>
+            @for (inventoryResult of inventoryResultValues; track $index) {
+              <option [value]="inventoryResult">{{ 'hospitalAssetApp.InventoryResult.' + inventoryResult | translate }}</option>
+            }
+          </select>
+          @if (resultRef.invalid && (resultRef.dirty || resultRef.touched)) {
+            <div>
+              @if (editForm.get('result')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Trường này bắt buộc phải nhập.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_note" jhiTranslate="hospitalAssetApp.inventoryCheck.note">Note</label>
+          <textarea class="form-control" name="note" id="field_note" data-cy="note" formControlName="note"></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_asset" jhiTranslate="hospitalAssetApp.inventoryCheck.asset">Asset</label>
+          <select class="form-control" id="field_asset" data-cy="asset" name="asset" formControlName="asset" [compareWith]="compareAsset">
+            @if (!editForm.get('asset')!.value) {
+              <option [ngValue]="null" selected></option>
+            }
+            @for (assetOption of assetsSharedCollection; track $index) {
+              <option [ngValue]="assetOption">{{ assetOption.code }}</option>
+            }
+          </select>
+        </div>
+        @if (editForm.get(['asset'])!.invalid && (editForm.get(['asset'])!.dirty || editForm.get(['asset'])!.touched)) {
+          <div>
+            @if (editForm.get(['asset'])?.errors?.required) {
+              <small class="form-text text-danger" jhiTranslate="entity.validation.required">Trường này bắt buộc phải nhập.</small>
+            }
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_department" jhiTranslate="hospitalAssetApp.inventoryCheck.department">Department</label>
+          <select
+            class="form-control"
+            id="field_department"
+            data-cy="department"
+            name="department"
+            formControlName="department"
+            [compareWith]="compareDepartment"
+          >
+            @if (!editForm.get('department')!.value) {
+              <option [ngValue]="null" selected></option>
+            }
+            @for (departmentOption of departmentsSharedCollection; track $index) {
+              <option [ngValue]="departmentOption">{{ departmentOption.name }}</option>
+            }
+          </select>
+        </div>
+        @if (editForm.get(['department'])!.invalid && (editForm.get(['department'])!.dirty || editForm.get(['department'])!.touched)) {
+          <div>
+            @if (editForm.get(['department'])?.errors?.required) {
+              <small class="form-text text-danger" jhiTranslate="entity.validation.required">Trường này bắt buộc phải nhập.</small>
+            }
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_checkedBy" jhiTranslate="hospitalAssetApp.inventoryCheck.checkedBy">Checked By</label>
+          <select
+            class="form-control"
+            id="field_checkedBy"
+            data-cy="checkedBy"
+            name="checkedBy"
+            formControlName="checkedBy"
+            [compareWith]="compareEmployee"
+          >
+            @if (!editForm.get('checkedBy')!.value) {
+              <option [ngValue]="null" selected></option>
+            }
+            @for (employeeOption of employeesSharedCollection; track $index) {
+              <option [ngValue]="employeeOption">{{ employeeOption.fullName }}</option>
+            }
+          </select>
+        </div>
+        @if (editForm.get(['checkedBy'])!.invalid && (editForm.get(['checkedBy'])!.dirty || editForm.get(['checkedBy'])!.touched)) {
+          <div>
+            @if (editForm.get(['checkedBy'])?.errors?.required) {
+              <small class="form-text text-danger" jhiTranslate="entity.validation.required">Trường này bắt buộc phải nhập.</small>
+            }
+          </div>
+        }
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Hủy</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Lưu</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

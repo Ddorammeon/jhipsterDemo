@@ -1,0 +1,29 @@
+{
+  "hospitalAssetApp": {
+    "inventoryCheck": {
+      "home": {
+        "title": "Inventory Checks",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Thêm mới một Inventory Check",
+        "createOrEditLabel": "Thêm mới hoặc cập nhật Inventory Check",
+        "notFound": "No Inventory Checks found"
+      },
+      "created": "Một Inventory Check mới được tạo với định danh {{ param }}",
+      "updated": "Một Inventory Check cập nhật với định danh {{ param }}",
+      "deleted": "Một Inventory Check đã xóa với định danh {{ param }}",
+      "delete": {
+        "question": "Bạn có chắc là muốn xóa Inventory Check {{ id }}?"
+      },
+      "detail": {
+        "title": "Inventory Check"
+      },
+      "id": "ID",
+      "checkDate": "Check Date",
+      "result": "Result",
+      "note": "Note",
+      "asset": "Asset",
+      "department": "Department",
+      "checkedBy": "Checked By"
+    }
+  }
+}

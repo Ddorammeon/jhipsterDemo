@@ -1,0 +1,32 @@
+{
+  "generator-jhipster": {
+    "applicationType": "monolith",
+    "authenticationType": "jwt",
+    "baseName": "hospitalAsset",
+    "buildTool": "maven",
+    "clientFramework": "angular",
+    "databaseType": "sql",
+    "devDatabaseType": "mysql",
+    "enableTranslation": true,
+    "entities": [
+      "Department",
+      "AssetCategory",
+      "CountryOfOrigin",
+      "Manufacturer",
+      "Supplier",
+      "Location",
+      "Position",
+      "Employee",
+      "Asset",
+      "AssetServiceRecord",
+      "TransferRecord",
+      "InventoryCheck"
+    ],
+    "jhipsterVersion": "8.11.0",
+    "jwtSecretKey": "ZWQxMmM2ZGIzYTI0NGU2OGQ4NjNlMjM1M2JiNjc3ZDhlODYzZDQzMjc0MmRiOTVhOWMxNzQwYTkyYzY0ZmNlMDE3NTNhYzVlODQ3ZmFiMzAwYjZmMGFjNjZkMDA5YTg1OGJlOWZmMjlmNTU0NjVkNTQ2MDYzMGViMGY2OGQyZjE=",
+    "languages": ["vi", "en"],
+    "lastLiquibaseTimestamp": 1781439488000,
+    "nativeLanguage": "vi",
+    "prodDatabaseType": "mysql"
+  }
+}

@@ -1,0 +1,11 @@
+id;check_date;result;note;asset_id;department_id;checked_by_id
+1;2026-05-30;MATCHED;../fake-data/blob/hipster.txt;1;1;7
+2;2026-05-30;MATCHED;../fake-data/blob/hipster.txt;4;4;7
+3;2026-05-30;MISSING;../fake-data/blob/hipster.txt;11;4;7
+4;2026-05-30;DAMAGED;../fake-data/blob/hipster.txt;5;4;7
+5;2026-05-30;MATCHED;../fake-data/blob/hipster.txt;6;2;7
+6;2026-05-30;DAMAGED;../fake-data/blob/hipster.txt;13;1;7
+7;2026-06-01;MATCHED;../fake-data/blob/hipster.txt;10;7;7
+8;2026-06-01;EXTRA;../fake-data/blob/hipster.txt;7;5;7
+9;2026-06-01;MATCHED;../fake-data/blob/hipster.txt;8;3;7
+10;2026-06-02;MISSING;../fake-data/blob/hipster.txt;2;1;7

@@ -1,0 +1,44 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (assetCategory(); as assetCategoryRef) {
+      <div>
+        <h2 data-cy="assetCategoryDetailsHeading">
+          <span jhiTranslate="hospitalAssetApp.assetCategory.detail.title">Asset Category</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ assetCategoryRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.assetCategory.code">Code</span></dt>
+          <dd>
+            <span>{{ assetCategoryRef.code }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.assetCategory.name">Name</span></dt>
+          <dd>
+            <span>{{ assetCategoryRef.name }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.assetCategory.description">Description</span></dt>
+          <dd>
+            <span>{{ assetCategoryRef.description }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Quay lại</span>
+        </button>
+
+        <button type="button" [routerLink]="['/asset-category', assetCategoryRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Sửa</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

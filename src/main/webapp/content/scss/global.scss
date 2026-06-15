@@ -1,0 +1,381 @@
+@import 'bootstrap-variables';
+@import 'bootstrap/scss/functions';
+@import 'bootstrap/scss/variables';
+
+/* ==============================================================
+   Hospital Asset Management — global admin styles
+   ============================================================== */
+
+body {
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 600;
+  color: $dark;
+}
+
+a {
+  color: $primary;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+a:not([href]):not([tabindex]):hover.dropdown-item {
+  color: $dropdown-link-hover-color;
+}
+
+.dropdown-item.active:hover {
+  background-color: mix($dropdown-link-hover-bg, $dropdown-link-active-bg, 50%);
+}
+
+a:hover {
+  color: darken($primary, 8%);
+  cursor: pointer;
+}
+
+.dropdown-item:hover {
+  color: $dropdown-link-hover-color;
+}
+
+/* App shell */
+.app-shell {
+  min-height: calc(100vh - 56px);
+}
+
+.app-content {
+  padding: 1.25rem 1.5rem 2rem;
+}
+
+.page-panel {
+  background: #fff;
+  border-radius: $border-radius-lg;
+  box-shadow: $card-box-shadow;
+  padding: 1.5rem;
+}
+
+/* Legacy JHipster card */
+.jh-card {
+  padding: 1.5rem;
+  margin-top: 0;
+  border: none;
+  border-radius: $border-radius-lg;
+  box-shadow: $card-box-shadow;
+  background: #fff;
+}
+
+/* Page headings */
+#page-heading,
+.page-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(26, 43, 60, 0.08);
+
+  h2,
+  .page-title {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: $dark;
+  }
+}
+
+.page-subtitle {
+  color: $secondary;
+  font-size: 0.875rem;
+  margin: 0.25rem 0 0;
+}
+
+/* Buttons */
+.btn {
+  font-weight: 500;
+  border-radius: $border-radius-sm;
+  padding: 0.45rem 0.9rem;
+}
+
+.btn-primary {
+  background-color: $primary;
+  border-color: $primary;
+
+  &:hover {
+    background-color: darken($primary, 6%);
+    border-color: darken($primary, 6%);
+  }
+}
+
+.btn-outline-primary {
+  color: $primary;
+  border-color: $primary;
+
+  &:hover {
+    background-color: $primary;
+    border-color: $primary;
+  }
+}
+
+/* Tables */
+.table-entities {
+  border-radius: $border-radius;
+  overflow: hidden;
+  border: 1px solid rgba(26, 43, 60, 0.08);
+
+  .table {
+    margin-bottom: 0;
+
+    thead th {
+      background: $light;
+      border-bottom: 2px solid rgba(26, 43, 60, 0.08);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: $secondary;
+      white-space: nowrap;
+    }
+
+    tbody td {
+      vertical-align: middle;
+      font-size: 0.9rem;
+    }
+  }
+}
+
+.table-entities thead th .d-flex > * {
+  margin: auto 0;
+}
+
+/* Status badges */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 2rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.status-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-available {
+  background: rgba($success, 0.12);
+  color: darken($success, 5%);
+}
+
+.status-in_use {
+  background: rgba($info, 0.12);
+  color: darken($info, 10%);
+}
+
+.status-maintenance {
+  background: rgba($warning, 0.15);
+  color: darken($warning, 18%);
+}
+
+.status-broken {
+  background: rgba($danger, 0.12);
+  color: darken($danger, 5%);
+}
+
+.status-disposed {
+  background: rgba($secondary, 0.12);
+  color: $secondary;
+}
+
+.status-active {
+  background: rgba($success, 0.12);
+  color: darken($success, 5%);
+}
+
+.status-inactive {
+  background: rgba($secondary, 0.12);
+  color: $secondary;
+}
+
+.status-on_leave {
+  background: rgba($warning, 0.15);
+  color: darken($warning, 18%);
+}
+
+/* Entity detail */
+.row-md.jh-entity-details {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 10px;
+  line-height: 1.5;
+}
+
+@media screen and (min-width: 768px) {
+  .row-md.jh-entity-details > {
+    dt {
+      float: left;
+      overflow: hidden;
+      clear: left;
+      text-align: right;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      padding: 0.5em 0;
+      color: $secondary;
+      font-weight: 500;
+    }
+    dd {
+      border-bottom: 1px solid #eee;
+      padding: 0.5em 0;
+      margin-left: 0;
+    }
+  }
+}
+
+/* Forms */
+.ng-valid[required],
+.ng-valid.required {
+  border-left: 4px solid $success;
+}
+
+.ng-invalid:not(form) {
+  border-left: 4px solid $danger;
+}
+
+.form-control {
+  background-color: #fff;
+  border-color: $input-border-color;
+
+  &:focus {
+    border-color: $input-focus-border-color;
+    box-shadow: $input-focus-box-shadow;
+  }
+}
+
+.readonly {
+  background-color: #f8fafc;
+  opacity: 1;
+}
+
+/* Footer */
+.footer {
+  border-top: 1px solid rgba(26, 43, 60, 0.08);
+  padding: 1rem 1.5rem;
+  background: #fff;
+  color: $secondary;
+  font-size: 0.8rem;
+}
+
+/* Alerts */
+.alerts {
+  .alert {
+    text-overflow: ellipsis;
+    border-radius: $border-radius-sm;
+    pre {
+      background: none;
+      border: none;
+      font: inherit;
+      color: inherit;
+      padding: 0;
+      margin: 0;
+    }
+    .popover pre {
+      font-size: 10px;
+    }
+  }
+  .jhi-toast {
+    position: fixed;
+    width: 100%;
+    &.left {
+      left: 5px;
+    }
+    &.right {
+      right: 5px;
+    }
+    &.top {
+      top: 55px;
+    }
+    &.bottom {
+      bottom: 55px;
+    }
+  }
+}
+
+@media screen and (min-width: 480px) {
+  .alerts .jhi-toast {
+    width: 50%;
+  }
+}
+
+/* Misc */
+.error {
+  color: white;
+  background-color: $danger;
+}
+
+.pad {
+  padding: 10px;
+}
+
+.w-40 {
+  width: 40% !important;
+}
+
+.w-60 {
+  width: 60% !important;
+}
+
+.break {
+  white-space: normal;
+  word-break: break-all;
+}
+
+.hand,
+[jhisortby] {
+  cursor: pointer;
+}
+
+.nav,
+.pagination,
+.carousel,
+.panel-title a {
+  cursor: pointer;
+}
+
+.thread-dump-modal-lock {
+  max-width: 450px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dropdown-menu {
+  padding-left: 0;
+  border: none;
+  box-shadow: 0 8px 24px rgba(26, 43, 60, 0.12);
+  border-radius: $border-radius-sm;
+}
+
+.ribbon {
+  left: -3.5em;
+  transform: rotate(-45deg);
+}
+
+.navbar ul.navbar-nav .nav-item {
+  margin-left: 0.25em;
+}
+
+/* jhipster-needle-scss-add-main JHipster will add new css style */

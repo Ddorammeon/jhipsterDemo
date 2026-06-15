@@ -1,0 +1,26 @@
+{
+  "hospitalAssetApp": {
+    "assetCategory": {
+      "home": {
+        "title": "Asset Categories",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Thêm mới một Asset Category",
+        "createOrEditLabel": "Thêm mới hoặc cập nhật Asset Category",
+        "notFound": "No Asset Categories found"
+      },
+      "created": "Một Asset Category mới được tạo với định danh {{ param }}",
+      "updated": "Một Asset Category cập nhật với định danh {{ param }}",
+      "deleted": "Một Asset Category đã xóa với định danh {{ param }}",
+      "delete": {
+        "question": "Bạn có chắc là muốn xóa Asset Category {{ id }}?"
+      },
+      "detail": {
+        "title": "Asset Category"
+      },
+      "id": "ID",
+      "code": "Code",
+      "name": "Name",
+      "description": "Description"
+    }
+  }
+}

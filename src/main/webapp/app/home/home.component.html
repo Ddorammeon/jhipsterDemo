@@ -1,0 +1,270 @@
+<div class="dashboard-page">
+  @if (account() === null) {
+    <div class="login-hero page-panel">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <div class="login-hero-badge">
+            <fa-icon icon="hospital"></fa-icon>
+            <span>Hospital Asset Management</span>
+          </div>
+          <h1 jhiTranslate="home.guest.title">Hệ thống quản lý tài sản bệnh viện</h1>
+          <p class="lead" jhiTranslate="home.guest.subtitle">
+            Theo dõi thiết bị y tế, bảo trì, điều chuyển và kiểm kê tài sản theo từng khoa phòng.
+          </p>
+          <div class="login-hero-actions">
+            <button class="btn btn-primary btn-lg" (click)="login()">
+              <fa-icon icon="sign-in-alt"></fa-icon>
+              <span jhiTranslate="global.menu.account.login">Đăng nhập</span>
+            </button>
+          </div>
+          <div class="demo-accounts mt-4">
+            <p class="text-muted mb-2" jhiTranslate="home.guest.demoAccounts">Tài khoản demo (mật khẩu: admin):</p>
+            <div class="demo-account-list">
+              <span class="demo-chip"><strong>admin</strong> — Quản trị viên</span>
+              <span class="demo-chip"><strong>assetmgr</strong> — Quản lý tài sản</span>
+              <span class="demo-chip"><strong>nurse_cc</strong> — Điều dưỡng Cấp cứu</span>
+              <span class="demo-chip"><strong>tech_img</strong> — KTV Chẩn đoán hình ảnh</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="login-hero-card">
+            <fa-icon icon="laptop-medical" class="hero-icon"></fa-icon>
+            <h3 jhiTranslate="home.guest.features.title">Chức năng chính</h3>
+            <ul>
+              <li><fa-icon icon="check"></fa-icon> <span jhiTranslate="home.guest.features.assets">Quản lý tài sản & thiết bị</span></li>
+              <li><fa-icon icon="check"></fa-icon> <span jhiTranslate="home.guest.features.maintenance">Lịch bảo trì & sửa chữa</span></li>
+              <li><fa-icon icon="check"></fa-icon> <span jhiTranslate="home.guest.features.transfer">Điều chuyển giữa khoa</span></li>
+              <li><fa-icon icon="check"></fa-icon> <span jhiTranslate="home.guest.features.inventory">Kiểm kê định kỳ</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  } @else {
+    @let statsRef = stats();
+    @let employeeRef = currentEmployee();
+
+    <div class="dashboard-header">
+      <div>
+        <h1 jhiTranslate="home.dashboard.title">Bảng điều khiển vận hành</h1>
+        <p class="page-subtitle" jhiTranslate="home.dashboard.subtitle">Tổng quan tài sản, cảnh báo và việc cần xử lý hôm nay</p>
+      </div>
+      @if (account(); as accountRef) {
+        <div class="dashboard-user-chip">
+          <fa-icon icon="user-circle"></fa-icon>
+          <div>
+            <strong>{{ accountRef.login }}</strong>
+            @if (employeeRef) {
+              <small>{{ employeeRef.fullName }} · {{ employeeRef.position?.name }}</small>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    @if (loading()) {
+      <div class="text-center py-5">
+        <fa-icon icon="sync" animation="spin" size="2x"></fa-icon>
+        <p class="mt-2 text-muted" jhiTranslate="home.dashboard.loading">Đang tải dữ liệu...</p>
+      </div>
+    } @else {
+      <!-- Stats -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-lg">
+          <div class="stat-card stat-total">
+            <div class="stat-icon"><fa-icon icon="boxes"></fa-icon></div>
+            <div>
+              <div class="stat-value">{{ statsRef.totalAssets }}</div>
+              <div class="stat-label" jhiTranslate="home.dashboard.stats.total">Tổng tài sản</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-lg">
+          <div class="stat-card stat-use">
+            <div class="stat-icon"><fa-icon icon="stethoscope"></fa-icon></div>
+            <div>
+              <div class="stat-value">{{ statsRef.inUse }}</div>
+              <div class="stat-label" jhiTranslate="home.dashboard.stats.inUse">Đang sử dụng</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-lg">
+          <div class="stat-card stat-maint">
+            <div class="stat-icon"><fa-icon icon="wrench"></fa-icon></div>
+            <div>
+              <div class="stat-value">{{ statsRef.maintenance }}</div>
+              <div class="stat-label" jhiTranslate="home.dashboard.stats.maintenance">Bảo trì</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-lg">
+          <div class="stat-card stat-broken">
+            <div class="stat-icon"><fa-icon icon="exclamation-triangle"></fa-icon></div>
+            <div>
+              <div class="stat-value">{{ statsRef.broken }}</div>
+              <div class="stat-label" jhiTranslate="home.dashboard.stats.broken">Hỏng / lỗi</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-lg">
+          <div class="stat-card stat-available">
+            <div class="stat-icon"><fa-icon icon="check"></fa-icon></div>
+            <div>
+              <div class="stat-value">{{ statsRef.available }}</div>
+              <div class="stat-label" jhiTranslate="home.dashboard.stats.available">Sẵn sàng</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Quick actions -->
+        <div class="col-lg-4">
+          <div class="dashboard-panel">
+            <h3><fa-icon icon="plus-circle"></fa-icon> <span jhiTranslate="home.dashboard.quickActions">Thao tác nhanh</span></h3>
+            <div class="quick-actions">
+              <a routerLink="/asset/new" class="quick-action-btn">
+                <fa-icon icon="plus"></fa-icon>
+                <span jhiTranslate="home.dashboard.action.newAsset">Thêm tài sản</span>
+              </a>
+              <a routerLink="/asset-service-record/new" class="quick-action-btn">
+                <fa-icon icon="wrench"></fa-icon>
+                <span jhiTranslate="home.dashboard.action.newService">Ghi nhận bảo trì</span>
+              </a>
+              <a routerLink="/transfer-record/new" class="quick-action-btn">
+                <fa-icon icon="exchange-alt"></fa-icon>
+                <span jhiTranslate="home.dashboard.action.newTransfer">Điều chuyển</span>
+              </a>
+              <a routerLink="/inventory-check/new" class="quick-action-btn">
+                <fa-icon icon="clipboard-check"></fa-icon>
+                <span jhiTranslate="home.dashboard.action.newInventory">Kiểm kê</span>
+              </a>
+            </div>
+          </div>
+
+          @if (employeeRef) {
+            <div class="dashboard-panel mt-4">
+              <h3><fa-icon icon="key"></fa-icon> <span jhiTranslate="home.dashboard.permissions">Quyền & phạm vi</span></h3>
+              <dl class="permission-list">
+                <dt jhiTranslate="home.dashboard.role">Vai trò hệ thống</dt>
+                <dd>
+                  @for (auth of account()?.authorities; track auth) {
+                    <span class="role-chip">{{ auth }}</span>
+                  }
+                </dd>
+                <dt jhiTranslate="home.dashboard.department">Khoa phòng chính</dt>
+                <dd>{{ employeeRef.department?.name ?? '—' }}</dd>
+                <dt jhiTranslate="home.dashboard.accessibleDepartments">Khoa được phép truy cập</dt>
+                <dd>
+                  @if (employeeRef.accessibleDepartments?.length) {
+                    @for (dept of employeeRef.accessibleDepartments; track dept.id) {
+                      <span class="dept-chip">{{ dept.name }}</span>
+                    }
+                  } @else {
+                    <span class="text-muted">—</span>
+                  }
+                </dd>
+              </dl>
+            </div>
+          }
+        </div>
+
+        <!-- Alerts -->
+        <div class="col-lg-8">
+          <div class="dashboard-panel">
+            <h3>
+              <fa-icon icon="bell"></fa-icon>
+              <span jhiTranslate="home.dashboard.alerts">Cảnh báo & cần xử lý</span>
+              @if (statsRef.maintenance + statsRef.broken > 0) {
+                <span class="alert-count">{{ statsRef.maintenance + statsRef.broken }}</span>
+              }
+            </h3>
+
+            @if (maintenanceAssets().length === 0 && brokenAssets().length === 0 && pendingInventory().length === 0) {
+              <div class="empty-state">
+                <fa-icon icon="check" size="2x"></fa-icon>
+                <p jhiTranslate="home.dashboard.noAlerts">Không có cảnh báo khẩn cấp. Hệ thống hoạt động bình thường.</p>
+              </div>
+            } @else {
+              <div class="alert-list">
+                @for (asset of brokenAssets(); track asset.id) {
+                  <a [routerLink]="['/asset', asset.id, 'view']" class="alert-item alert-danger-item">
+                    <fa-icon icon="exclamation-triangle"></fa-icon>
+                    <div>
+                      <strong>{{ asset.name }}</strong>
+                      <small>{{ asset.code }} · <span jhiTranslate="home.dashboard.brokenAsset">Thiết bị hỏng</span></small>
+                    </div>
+                    <span [class]="statusClass(asset.status)" jhiTranslate="hospitalAssetApp.AssetStatus.{{ asset.status }}">{{
+                      asset.status
+                    }}</span>
+                  </a>
+                }
+                @for (asset of maintenanceAssets(); track asset.id) {
+                  <a [routerLink]="['/asset', asset.id, 'view']" class="alert-item alert-warning-item">
+                    <fa-icon icon="wrench"></fa-icon>
+                    <div>
+                      <strong>{{ asset.name }}</strong>
+                      <small>{{ asset.code }} · <span jhiTranslate="home.dashboard.maintenanceAsset">Đang bảo trì</span></small>
+                    </div>
+                    <span [class]="statusClass(asset.status)" jhiTranslate="hospitalAssetApp.AssetStatus.{{ asset.status }}">{{
+                      asset.status
+                    }}</span>
+                  </a>
+                }
+                @for (check of pendingInventory(); track check.id) {
+                  <a [routerLink]="['/inventory-check', check.id, 'view']" class="alert-item alert-info-item">
+                    <fa-icon icon="clipboard-check"></fa-icon>
+                    <div>
+                      <strong jhiTranslate="home.dashboard.inventoryIssue">Sai lệch kiểm kê</strong>
+                      <small>{{ check.asset?.code }} · {{ check.checkDate | formatMediumDate }}</small>
+                    </div>
+                    <span class="status-badge status-broken" jhiTranslate="hospitalAssetApp.InventoryResult.{{ check.result }}">{{
+                      check.result
+                    }}</span>
+                  </a>
+                }
+              </div>
+            }
+          </div>
+
+          <!-- Recent services -->
+          <div class="dashboard-panel mt-4">
+            <div class="panel-header-row">
+              <h3><fa-icon icon="wrench"></fa-icon> <span jhiTranslate="home.dashboard.recentServices">Bảo trì gần đây</span></h3>
+              <a routerLink="/asset-service-record" class="view-all-link" jhiTranslate="home.dashboard.viewAll">Xem tất cả</a>
+            </div>
+            @if (recentServices().length === 0) {
+              <p class="text-muted mb-0" jhiTranslate="home.dashboard.noServices">Chưa có bản ghi bảo trì.</p>
+            } @else {
+              <div class="table-responsive">
+                <table class="table table-sm dashboard-table mb-0">
+                  <thead>
+                    <tr>
+                      <th jhiTranslate="hospitalAssetApp.assetServiceRecord.serviceDate">Ngày</th>
+                      <th jhiTranslate="hospitalAssetApp.assetServiceRecord.asset">Tài sản</th>
+                      <th jhiTranslate="hospitalAssetApp.assetServiceRecord.type">Loại</th>
+                      <th jhiTranslate="hospitalAssetApp.assetServiceRecord.performedBy">Thực hiện</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (record of recentServices(); track record.id) {
+                      <tr>
+                        <td>{{ record.serviceDate | formatMediumDate }}</td>
+                        <td>
+                          <a [routerLink]="['/asset', record.asset?.id, 'view']">{{ record.asset?.code }}</a>
+                        </td>
+                        <td jhiTranslate="hospitalAssetApp.ServiceRecordType.{{ record.type }}">{{ record.type }}</td>
+                        <td>{{ record.performedBy?.fullName }}</td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    }
+  }
+</div>

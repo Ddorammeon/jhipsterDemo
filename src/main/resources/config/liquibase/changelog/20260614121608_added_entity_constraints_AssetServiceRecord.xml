@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity AssetServiceRecord.
+    -->
+    <changeSet id="20260614121608-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="asset_id"
+                                 baseTableName="asset_service_record"
+                                 constraintName="fk_asset_service_record__asset_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="asset"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="performed_by_id"
+                                 baseTableName="asset_service_record"
+                                 constraintName="fk_asset_service_record__performed_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="employee"
+                                 />
+    </changeSet>
+</databaseChangeLog>

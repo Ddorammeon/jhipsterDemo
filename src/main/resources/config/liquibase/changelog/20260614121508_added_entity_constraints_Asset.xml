@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity Asset.
+    -->
+    <changeSet id="20260614121508-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="category_id"
+                                 baseTableName="asset"
+                                 constraintName="fk_asset__category_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="asset_category"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="department_id"
+                                 baseTableName="asset"
+                                 constraintName="fk_asset__department_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="department"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="location_id"
+                                 baseTableName="asset"
+                                 constraintName="fk_asset__location_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="location"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="supplier_id"
+                                 baseTableName="asset"
+                                 constraintName="fk_asset__supplier_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="supplier"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="manufacturer_id"
+                                 baseTableName="asset"
+                                 constraintName="fk_asset__manufacturer_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="manufacturer"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="country_of_origin_id"
+                                 baseTableName="asset"
+                                 constraintName="fk_asset__country_of_origin_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="country_of_origin"
+                                 />
+    </changeSet>
+</databaseChangeLog>

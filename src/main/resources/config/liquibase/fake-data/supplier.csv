@@ -1,0 +1,6 @@
+id;code;name;tax_code;phone;email;address;website
+1;MEC;Công ty TNHH Thiết bị Y tế Mekong;0301234567;028 3822 5500;info@mekongmed.vn;Quận 5 TP.HCM;https://mekongmed.vn
+2;VIM;Viet Medical Supply;0302345678;024 3773 2200;sales@vietmed.vn;Hà Nội;https://vietmed.vn
+3;HOS;Hospital Equipment JSC;0303456789;0236 3855 1000;order@hospeq.vn;Đà Nẵng;https://hospeq.vn
+4;MED;MedTech Distribution;0304567890;028 7300 3300;contact@medtech.vn;TP.HCM;https://medtech.vn
+5;ASI;Asia Medical Solutions;0305678901;028 3910 4400;hello@asiamed.vn;TP.HCM;https://asiamed.vn

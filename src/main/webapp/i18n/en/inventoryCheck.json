@@ -1,0 +1,29 @@
+{
+  "hospitalAssetApp": {
+    "inventoryCheck": {
+      "home": {
+        "title": "Inventory Checks",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Inventory Check",
+        "createOrEditLabel": "Create or edit a Inventory Check",
+        "notFound": "No Inventory Checks found"
+      },
+      "created": "A new Inventory Check is created with identifier {{ param }}",
+      "updated": "A Inventory Check is updated with identifier {{ param }}",
+      "deleted": "A Inventory Check is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Inventory Check {{ id }}?"
+      },
+      "detail": {
+        "title": "Inventory Check"
+      },
+      "id": "ID",
+      "checkDate": "Check Date",
+      "result": "Result",
+      "note": "Note",
+      "asset": "Asset",
+      "department": "Department",
+      "checkedBy": "Checked By"
+    }
+  }
+}

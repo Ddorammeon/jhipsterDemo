@@ -1,0 +1,52 @@
+{
+  "home": {
+    "title": "Hospital Asset Management System",
+    "subtitle": "Operations dashboard",
+    "logged": {
+      "message": "Hello, {{username}}."
+    },
+    "guest": {
+      "title": "Hospital Asset Management System",
+      "subtitle": "Track medical equipment, maintenance, transfers and inventory by department.",
+      "demoAccounts": "Demo accounts (password: admin):",
+      "features": {
+        "title": "Key features",
+        "assets": "Asset & equipment management",
+        "maintenance": "Maintenance & repair records",
+        "transfer": "Inter-department transfers",
+        "inventory": "Periodic inventory checks"
+      }
+    },
+    "dashboard": {
+      "title": "Operations dashboard",
+      "subtitle": "Asset overview, alerts and tasks for today",
+      "loading": "Loading data...",
+      "stats": {
+        "total": "Total assets",
+        "inUse": "In use",
+        "maintenance": "Maintenance",
+        "broken": "Broken",
+        "available": "Available"
+      },
+      "quickActions": "Quick actions",
+      "action": {
+        "newAsset": "Add asset",
+        "newService": "Log maintenance",
+        "newTransfer": "Transfer",
+        "newInventory": "Inventory check"
+      },
+      "permissions": "Permissions & scope",
+      "role": "System role",
+      "department": "Primary department",
+      "accessibleDepartments": "Accessible departments",
+      "alerts": "Alerts & pending items",
+      "noAlerts": "No urgent alerts. System is operating normally.",
+      "brokenAsset": "Broken equipment",
+      "maintenanceAsset": "Under maintenance",
+      "inventoryIssue": "Inventory discrepancy",
+      "recentServices": "Recent maintenance",
+      "viewAll": "View all",
+      "noServices": "No maintenance records yet."
+    }
+  }
+}

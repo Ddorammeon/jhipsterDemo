@@ -1,0 +1,55 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (department(); as departmentRef) {
+      <div>
+        <h2 data-cy="departmentDetailsHeading"><span jhiTranslate="hospitalAssetApp.department.detail.title">Department</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ departmentRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.department.code">Code</span></dt>
+          <dd>
+            <span>{{ departmentRef.code }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.department.name">Name</span></dt>
+          <dd>
+            <span>{{ departmentRef.name }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.department.location">Location</span></dt>
+          <dd>
+            <span>{{ departmentRef.location }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.department.description">Description</span></dt>
+          <dd>
+            <span>{{ departmentRef.description }}</span>
+          </dd>
+          <dt><span jhiTranslate="hospitalAssetApp.department.accessibleByEmployees">Accessible By Employees</span></dt>
+          <dd>
+            @for (accessibleByEmployees of departmentRef.accessibleByEmployees; track $index; let last = $last) {
+              <span>
+                <a [routerLink]="['/employee', accessibleByEmployees.id, 'view']">{{ accessibleByEmployees?.id }}</a
+                >{{ last ? '' : ', ' }}
+              </span>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Quay lại</span>
+        </button>
+
+        <button type="button" [routerLink]="['/department', departmentRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Sửa</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>
