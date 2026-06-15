@@ -21,6 +21,7 @@ export interface IAsset {
   note?: string | null;
   category?: Pick<IAssetCategory, 'id' | 'name'> | null;
   department?: Pick<IDepartment, 'id' | 'name'> | null;
+  managingDepartment?: Pick<IDepartment, 'id' | 'name'> | null;
   location?: Pick<ILocation, 'id' | 'name'> | null;
   supplier?: Pick<ISupplier, 'id' | 'name'> | null;
   manufacturer?: Pick<IManufacturer, 'id' | 'name'> | null;

@@ -71,6 +71,11 @@ public class Asset implements Serializable {
     @JsonIgnoreProperties(value = { "accessibleByEmployees" }, allowSetters = true)
     private Department department;
 
+    @ManyToOne(optional = false)
+    @NotNull
+    @JsonIgnoreProperties(value = { "accessibleByEmployees" }, allowSetters = true)
+    private Department managingDepartment;
+
     @ManyToOne(fetch = FetchType.LAZY)
     private Location location;
 
@@ -251,6 +256,19 @@ public class Asset implements Serializable {
 
     public Asset department(Department department) {
         this.setDepartment(department);
+        return this;
+    }
+
+    public Department getManagingDepartment() {
+        return this.managingDepartment;
+    }
+
+    public void setManagingDepartment(Department managingDepartment) {
+        this.managingDepartment = managingDepartment;
+    }
+
+    public Asset managingDepartment(Department managingDepartment) {
+        this.setManagingDepartment(managingDepartment);
         return this;
     }
 

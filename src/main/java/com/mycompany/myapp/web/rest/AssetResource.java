@@ -1,13 +1,16 @@
 package com.mycompany.myapp.web.rest;
 
 import com.mycompany.myapp.repository.AssetRepository;
+import com.mycompany.myapp.service.AssetImportExportService;
 import com.mycompany.myapp.service.AssetQueryService;
 import com.mycompany.myapp.service.AssetService;
 import com.mycompany.myapp.service.criteria.AssetCriteria;
 import com.mycompany.myapp.service.dto.AssetDTO;
+import com.mycompany.myapp.service.dto.AssetImportResultDTO;
 import com.mycompany.myapp.web.rest.errors.BadRequestAlertException;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
+import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.List;
@@ -19,8 +22,10 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tech.jhipster.web.util.HeaderUtil;
 import tech.jhipster.web.util.PaginationUtil;
@@ -46,10 +51,18 @@ public class AssetResource {
 
     private final AssetQueryService assetQueryService;
 
-    public AssetResource(AssetService assetService, AssetRepository assetRepository, AssetQueryService assetQueryService) {
+    private final AssetImportExportService assetImportExportService;
+
+    public AssetResource(
+        AssetService assetService,
+        AssetRepository assetRepository,
+        AssetQueryService assetQueryService,
+        AssetImportExportService assetImportExportService
+    ) {
         this.assetService = assetService;
         this.assetRepository = assetRepository;
         this.assetQueryService = assetQueryService;
+        this.assetImportExportService = assetImportExportService;
     }
 
     /**
@@ -197,5 +210,22 @@ public class AssetResource {
         return ResponseEntity.noContent()
             .headers(HeaderUtil.createEntityDeletionAlert(applicationName, true, ENTITY_NAME, id.toString()))
             .build();
+    }
+
+    @GetMapping("/export")
+    public ResponseEntity<byte[]> exportAssets() throws IOException {
+        LOG.debug("REST request to export Assets to CSV");
+        byte[] data = assetImportExportService.exportToCsv();
+        return ResponseEntity.ok()
+            .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"assets.csv\"")
+            .contentType(MediaType.parseMediaType("text/csv; charset=UTF-8"))
+            .body(data);
+    }
+
+    @PostMapping(value = "/import", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<AssetImportResultDTO> importAssets(@RequestParam("file") MultipartFile file) throws IOException {
+        LOG.debug("REST request to import Assets from CSV");
+        AssetImportResultDTO result = assetImportExportService.importFromCsv(file);
+        return ResponseEntity.ok(result);
     }
 }

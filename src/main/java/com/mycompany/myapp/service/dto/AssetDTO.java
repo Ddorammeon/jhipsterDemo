@@ -47,6 +47,9 @@ public class AssetDTO implements Serializable {
     @NotNull
     private DepartmentDTO department;
 
+    @NotNull
+    private DepartmentDTO managingDepartment;
+
     private LocationDTO location;
 
     private SupplierDTO supplier;
@@ -157,6 +160,14 @@ public class AssetDTO implements Serializable {
 
     public void setDepartment(DepartmentDTO department) {
         this.department = department;
+    }
+
+    public DepartmentDTO getManagingDepartment() {
+        return managingDepartment;
+    }
+
+    public void setManagingDepartment(DepartmentDTO managingDepartment) {
+        this.managingDepartment = managingDepartment;
     }
 
     public LocationDTO getLocation() {

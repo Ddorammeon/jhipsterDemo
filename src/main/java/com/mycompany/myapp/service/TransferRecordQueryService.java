@@ -32,9 +32,16 @@ public class TransferRecordQueryService extends QueryService<TransferRecord> {
 
     private final TransferRecordMapper transferRecordMapper;
 
-    public TransferRecordQueryService(TransferRecordRepository transferRecordRepository, TransferRecordMapper transferRecordMapper) {
+    private final DepartmentAccessService departmentAccessService;
+
+    public TransferRecordQueryService(
+        TransferRecordRepository transferRecordRepository,
+        TransferRecordMapper transferRecordMapper,
+        DepartmentAccessService departmentAccessService
+    ) {
         this.transferRecordRepository = transferRecordRepository;
         this.transferRecordMapper = transferRecordMapper;
+        this.departmentAccessService = departmentAccessService;
     }
 
     /**
@@ -85,6 +92,6 @@ public class TransferRecordQueryService extends QueryService<TransferRecord> {
                 buildSpecification(criteria.getHandledById(), root -> root.join(TransferRecord_.handledBy, JoinType.LEFT).get(Employee_.id))
             );
         }
-        return specification;
+        return specification.and(departmentAccessService.transferRecordScopeSpecification());
     }
 }

@@ -3,6 +3,8 @@ import { HttpResponse } from '@angular/common/http';
 import { ActivatedRoute } from '@angular/router';
 import { Observable } from 'rxjs';
 import { finalize, map } from 'rxjs/operators';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { DestroyRef } from '@angular/core';
 
 import SharedModule from 'app/shared/shared.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -41,6 +43,7 @@ export class TransferRecordUpdateComponent implements OnInit {
   protected departmentService = inject(DepartmentService);
   protected employeeService = inject(EmployeeService);
   protected activatedRoute = inject(ActivatedRoute);
+  private destroyRef = inject(DestroyRef);
 
   // eslint-disable-next-line @typescript-eslint/member-ordering
   editForm: TransferRecordFormGroup = this.transferRecordFormService.createTransferRecordFormGroup();
@@ -59,6 +62,30 @@ export class TransferRecordUpdateComponent implements OnInit {
       }
 
       this.loadRelationshipsOptions();
+    });
+
+    this.editForm
+      .get('asset')
+      ?.valueChanges.pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(asset => this.onAssetSelected(asset ?? null));
+  }
+
+  onAssetSelected(asset: Pick<IAsset, 'id' | 'code'> | null): void {
+    if (!asset?.id) {
+      return;
+    }
+    this.assetService.find(asset.id).subscribe({
+      next: (res: HttpResponse<IAsset>) => {
+        const fullAsset = res.body;
+        if (fullAsset?.department) {
+          this.editForm.patchValue({ fromDepartment: fullAsset.department });
+          this.editForm.get('fromDepartment')?.disable();
+          this.departmentsSharedCollection = this.departmentService.addDepartmentToCollectionIfMissing<IDepartment>(
+            this.departmentsSharedCollection,
+            fullAsset.department,
+          );
+        }
+      },
     });
   }
 
@@ -131,7 +158,7 @@ export class TransferRecordUpdateComponent implements OnInit {
 
   protected loadRelationshipsOptions(): void {
     this.assetService
-      .query()
+      .query({ size: 1000, eagerload: true })
       .pipe(map((res: HttpResponse<IAsset[]>) => res.body ?? []))
       .pipe(map((assets: IAsset[]) => this.assetService.addAssetToCollectionIfMissing<IAsset>(assets, this.transferRecord?.asset)))
       .subscribe((assets: IAsset[]) => (this.assetsSharedCollection = assets));

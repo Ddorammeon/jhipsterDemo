@@ -23,9 +23,16 @@ public class DepartmentService {
 
     private final DepartmentMapper departmentMapper;
 
-    public DepartmentService(DepartmentRepository departmentRepository, DepartmentMapper departmentMapper) {
+    private final DepartmentAccessService departmentAccessService;
+
+    public DepartmentService(
+        DepartmentRepository departmentRepository,
+        DepartmentMapper departmentMapper,
+        DepartmentAccessService departmentAccessService
+    ) {
         this.departmentRepository = departmentRepository;
         this.departmentMapper = departmentMapper;
+        this.departmentAccessService = departmentAccessService;
     }
 
     /**
@@ -83,6 +90,9 @@ public class DepartmentService {
     @Transactional(readOnly = true)
     public Optional<DepartmentDTO> findOne(Long id) {
         LOG.debug("Request to get Department : {}", id);
+        if (!departmentAccessService.canAccessDepartment(id)) {
+            return Optional.empty();
+        }
         return departmentRepository.findById(id).map(departmentMapper::toDto);
     }
 

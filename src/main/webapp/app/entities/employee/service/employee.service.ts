@@ -35,6 +35,10 @@ export class EmployeeService {
     return this.http.get<IEmployee>(`${this.resourceUrl}/${id}`, { observe: 'response' });
   }
 
+  findCurrent(): Observable<EntityResponseType> {
+    return this.http.get<IEmployee>(this.applicationConfigService.getEndpointFor('api/account/employee'), { observe: 'response' });
+  }
+
   query(req?: any): Observable<EntityArrayResponseType> {
     const options = createRequestOption(req);
     return this.http.get<IEmployee[]>(this.resourceUrl, { params: options, observe: 'response' });

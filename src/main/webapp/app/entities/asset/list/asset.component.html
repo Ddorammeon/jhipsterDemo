@@ -11,6 +11,17 @@
         <span jhiTranslate="hospitalAssetApp.asset.home.refreshListLabel">Làm mới</span>
       </button>
 
+      <button class="btn btn-outline-secondary" (click)="exportCsv()" [disabled]="isLoading">
+        <fa-icon icon="file-export"></fa-icon>
+        <span jhiTranslate="hospitalAssetApp.asset.home.exportLabel">Xuất CSV</span>
+      </button>
+
+      <label class="btn btn-outline-secondary mb-0" [class.disabled]="isLoading">
+        <fa-icon icon="file-import"></fa-icon>
+        <span jhiTranslate="hospitalAssetApp.asset.home.importLabel">Nhập CSV</span>
+        <input type="file" accept=".csv" hidden (change)="onImportFileSelected($event)" />
+      </label>
+
       <button
         id="jh-create-entity"
         data-cy="entityCreateButton"

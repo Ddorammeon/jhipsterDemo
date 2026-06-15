@@ -30,6 +30,7 @@ type AssetFormGroupContent = {
   note: FormControl<IAsset['note']>;
   category: FormControl<IAsset['category']>;
   department: FormControl<IAsset['department']>;
+  managingDepartment: FormControl<IAsset['managingDepartment']>;
   location: FormControl<IAsset['location']>;
   supplier: FormControl<IAsset['supplier']>;
   manufacturer: FormControl<IAsset['manufacturer']>;
@@ -75,6 +76,9 @@ export class AssetFormService {
         validators: [Validators.required],
       }),
       department: new FormControl(assetRawValue.department, {
+        validators: [Validators.required],
+      }),
+      managingDepartment: new FormControl(assetRawValue.managingDepartment, {
         validators: [Validators.required],
       }),
       location: new FormControl(assetRawValue.location),

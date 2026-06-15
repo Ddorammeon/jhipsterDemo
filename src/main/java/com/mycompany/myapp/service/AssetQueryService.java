@@ -32,9 +32,12 @@ public class AssetQueryService extends QueryService<Asset> {
 
     private final AssetMapper assetMapper;
 
-    public AssetQueryService(AssetRepository assetRepository, AssetMapper assetMapper) {
+    private final DepartmentAccessService departmentAccessService;
+
+    public AssetQueryService(AssetRepository assetRepository, AssetMapper assetMapper, DepartmentAccessService departmentAccessService) {
         this.assetRepository = assetRepository;
         this.assetMapper = assetMapper;
+        this.departmentAccessService = departmentAccessService;
     }
 
     /**
@@ -94,6 +97,6 @@ public class AssetQueryService extends QueryService<Asset> {
                 )
             );
         }
-        return specification;
+        return specification.and(departmentAccessService.assetDepartmentScopeSpecification());
     }
 }

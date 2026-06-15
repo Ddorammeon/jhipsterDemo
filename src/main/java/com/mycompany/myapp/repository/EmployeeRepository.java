@@ -45,4 +45,13 @@ public interface EmployeeRepository
         "select employee from Employee employee left join fetch employee.user left join fetch employee.department left join fetch employee.position where employee.id =:id"
     )
     Optional<Employee> findOneWithToOneRelationships(@Param("id") Long id);
+
+    @Query(
+        "select employee from Employee employee left join fetch employee.user left join fetch employee.department left join fetch employee.position where employee.user.login = :login"
+    )
+    Optional<Employee> findOneWithToOneRelationshipsByUserLogin(@Param("login") String login);
+
+    default Optional<Employee> findOneByUserLoginWithEagerRelationships(String login) {
+        return this.fetchBagRelationships(this.findOneWithToOneRelationshipsByUserLogin(login));
+    }
 }

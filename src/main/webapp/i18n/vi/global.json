@@ -29,7 +29,8 @@
         "asset": "Danh sách tài sản",
         "assetServiceRecord": "Bảo trì & sửa chữa",
         "transferRecord": "Điều chuyển",
-        "inventoryCheck": "Kiểm kê"
+        "inventoryCheck": "Kiểm kê",
+        "repairTicket": "Phiếu sửa chữa"
       },
       "account": {
         "main": "Tài khoản",

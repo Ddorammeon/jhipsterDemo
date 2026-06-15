@@ -17,6 +17,8 @@ import { FilterComponent, FilterOptions, IFilterOption, IFilterOptions } from 'a
 import { AssetService, EntityArrayResponseType } from '../service/asset.service';
 import { AssetDeleteDialogComponent } from '../delete/asset-delete-dialog.component';
 import { IAsset } from '../asset.model';
+import { EventManager, EventWithContent } from 'app/core/util/event-manager.service';
+import { AlertError } from 'app/shared/alert/alert-error.model';
 
 @Component({
   selector: 'jhi-asset',
@@ -51,6 +53,7 @@ export class AssetComponent implements OnInit {
   protected dataUtils = inject(DataUtils);
   protected modalService = inject(NgbModal);
   protected ngZone = inject(NgZone);
+  protected eventManager = inject(EventManager);
 
   trackId = (item: IAsset): number => this.assetService.getAssetIdentifier(item);
 
@@ -88,6 +91,47 @@ export class AssetComponent implements OnInit {
         tap(() => this.load()),
       )
       .subscribe();
+  }
+
+  exportCsv(): void {
+    this.assetService.exportCsv().subscribe({
+      next: blob => {
+        const url = window.URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `assets-${new Date().toISOString().slice(0, 10)}.csv`;
+        link.click();
+        window.URL.revokeObjectURL(url);
+      },
+    });
+  }
+
+  onImportFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file) {
+      return;
+    }
+    this.assetService.importCsv(file).subscribe({
+      next: res => {
+        const result = res.body;
+        if (result) {
+          this.eventManager.broadcast(
+            new EventWithContent<AlertError>('hospitalAssetApp.success', {
+              message: `Nhập thành công ${result.successCount} dòng, lỗi ${result.errorCount} dòng`,
+            }),
+          );
+          if (result.errors?.length) {
+            console.warn('Import errors:', result.errors);
+          }
+        }
+        this.load();
+        input.value = '';
+      },
+      error: () => {
+        input.value = '';
+      },
+    });
   }
 
   load(): void {

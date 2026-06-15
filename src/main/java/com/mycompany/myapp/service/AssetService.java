@@ -25,9 +25,12 @@ public class AssetService {
 
     private final AssetMapper assetMapper;
 
-    public AssetService(AssetRepository assetRepository, AssetMapper assetMapper) {
+    private final DepartmentAccessService departmentAccessService;
+
+    public AssetService(AssetRepository assetRepository, AssetMapper assetMapper, DepartmentAccessService departmentAccessService) {
         this.assetRepository = assetRepository;
         this.assetMapper = assetMapper;
+        this.departmentAccessService = departmentAccessService;
     }
 
     /**
@@ -38,6 +41,10 @@ public class AssetService {
      */
     public AssetDTO save(AssetDTO assetDTO) {
         LOG.debug("Request to save Asset : {}", assetDTO);
+        departmentAccessService.assertCanAccessDepartment(assetDTO.getDepartment().getId());
+        if (assetDTO.getManagingDepartment() != null && assetDTO.getManagingDepartment().getId() != null) {
+            departmentAccessService.assertCanAccessDepartment(assetDTO.getManagingDepartment().getId());
+        }
         Asset asset = assetMapper.toEntity(assetDTO);
         asset = assetRepository.save(asset);
         return assetMapper.toDto(asset);
@@ -51,6 +58,11 @@ public class AssetService {
      */
     public AssetDTO update(AssetDTO assetDTO) {
         LOG.debug("Request to update Asset : {}", assetDTO);
+        departmentAccessService.assertCanAccessAsset(assetDTO.getId());
+        departmentAccessService.assertCanAccessDepartment(assetDTO.getDepartment().getId());
+        if (assetDTO.getManagingDepartment() != null && assetDTO.getManagingDepartment().getId() != null) {
+            departmentAccessService.assertCanAccessDepartment(assetDTO.getManagingDepartment().getId());
+        }
         Asset asset = assetMapper.toEntity(assetDTO);
         asset = assetRepository.save(asset);
         return assetMapper.toDto(asset);
@@ -68,6 +80,10 @@ public class AssetService {
         return assetRepository
             .findById(assetDTO.getId())
             .map(existingAsset -> {
+                departmentAccessService.assertCanAccessAsset(existingAsset.getId());
+                if (assetDTO.getDepartment() != null && assetDTO.getDepartment().getId() != null) {
+                    departmentAccessService.assertCanAccessDepartment(assetDTO.getDepartment().getId());
+                }
                 assetMapper.partialUpdate(existingAsset, assetDTO);
 
                 return existingAsset;
@@ -94,7 +110,10 @@ public class AssetService {
     @Transactional(readOnly = true)
     public Optional<AssetDTO> findOne(Long id) {
         LOG.debug("Request to get Asset : {}", id);
-        return assetRepository.findOneWithEagerRelationships(id).map(assetMapper::toDto);
+        return assetRepository
+            .findOneWithEagerRelationships(id)
+            .filter(asset -> departmentAccessService.canAccessDepartment(asset.getDepartment().getId()))
+            .map(assetMapper::toDto);
     }
 
     /**
@@ -104,6 +123,7 @@ public class AssetService {
      */
     public void delete(Long id) {
         LOG.debug("Request to delete Asset : {}", id);
+        departmentAccessService.assertCanAccessAsset(id);
         assetRepository.deleteById(id);
     }
 }

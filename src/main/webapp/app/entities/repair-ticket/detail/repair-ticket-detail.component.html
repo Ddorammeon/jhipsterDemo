@@ -1,0 +1,112 @@
+<div class="d-flex justify-content-center">
+  <div class="col-10">
+    @if (ticket(); as t) {
+      <h2><span jhiTranslate="hospitalAssetApp.repairTicket.detail.title">Chi tiết phiếu sửa chữa</span> {{ t.ticketCode }}</h2>
+      <jhi-alert-error />
+
+      <dl class="row-md jh-entity-details">
+        <dt><span jhiTranslate="hospitalAssetApp.repairTicket.status">Trạng thái</span></dt>
+        <dd>
+          <span [jhiTranslate]="'hospitalAssetApp.RepairTicketStatus.' + (t.status ?? 'null')">{{ t.status }}</span>
+        </dd>
+
+        <dt><span jhiTranslate="hospitalAssetApp.repairTicket.reportDate">Ngày báo</span></dt>
+        <dd>{{ t.reportDate | formatMediumDate }}</dd>
+
+        <dt><span jhiTranslate="hospitalAssetApp.repairTicket.asset">Tài sản</span></dt>
+        <dd>{{ t.asset?.code }} - {{ t.asset?.name }}</dd>
+
+        <dt><span jhiTranslate="hospitalAssetApp.repairTicket.usingDepartment">Đơn vị sử dụng</span></dt>
+        <dd>{{ t.usingDepartment?.name }}</dd>
+
+        <dt><span jhiTranslate="hospitalAssetApp.repairTicket.managingDepartment">Đơn vị quản lý</span></dt>
+        <dd>{{ t.managingDepartment?.name }}</dd>
+
+        <dt><span jhiTranslate="hospitalAssetApp.repairTicket.reportedBy">Người báo</span></dt>
+        <dd>{{ t.reportedBy?.fullName }}</dd>
+
+        <dt><span jhiTranslate="hospitalAssetApp.repairTicket.description">Mô tả</span></dt>
+        <dd>{{ t.description }}</dd>
+
+        @if (t.financeNote) {
+          <dt><span jhiTranslate="hospitalAssetApp.repairTicket.financeNote">Ghi chú TCKT</span></dt>
+          <dd>{{ t.financeNote }}</dd>
+        }
+        @if (t.acceptanceNote) {
+          <dt><span jhiTranslate="hospitalAssetApp.repairTicket.acceptanceNote">Ghi chú nghiệm thu</span></dt>
+          <dd>{{ t.acceptanceNote }}</dd>
+        }
+      </dl>
+
+      <div class="card mb-3">
+        <div class="card-header" jhiTranslate="hospitalAssetApp.repairTicket.workflow.title">Quy trình xử lý</div>
+        <div class="card-body d-flex flex-wrap gap-2">
+          @if (canReceive()) {
+            <button class="btn btn-primary" (click)="receive()" jhiTranslate="hospitalAssetApp.repairTicket.workflow.receive">
+              ĐV quản lý tiếp nhận
+            </button>
+          }
+          @if (canAssess()) {
+            <div class="w-100 mb-2">
+              <label class="form-check-label me-3">
+                <input type="checkbox" class="form-check-input me-1" [(ngModel)]="needsReplacement" />
+                <span jhiTranslate="hospitalAssetApp.repairTicket.workflow.needsReplacement">Cần thay thế (trình TCKT)</span>
+              </label>
+            </div>
+            <button class="btn btn-primary" (click)="assess()" jhiTranslate="hospitalAssetApp.repairTicket.workflow.assess">
+              Xác định hướng xử lý
+            </button>
+          }
+          @if (canApproveFinance()) {
+            <textarea class="form-control mb-2" [(ngModel)]="actionNote" placeholder="Ghi chú TCKT"></textarea>
+            <button class="btn btn-success" (click)="approveFinance()" jhiTranslate="hospitalAssetApp.repairTicket.workflow.approveFinance">
+              TCKT duyệt
+            </button>
+            <button class="btn btn-warning" (click)="rejectFinance()" jhiTranslate="hospitalAssetApp.repairTicket.workflow.rejectFinance">
+              TCKT từ chối
+            </button>
+          }
+          @if (canCompleteRepair()) {
+            <button class="btn btn-primary" (click)="completeRepair()" jhiTranslate="hospitalAssetApp.repairTicket.workflow.completeRepair">
+              Hoàn thành sửa chữa
+            </button>
+          }
+          @if (canSendForAcceptance()) {
+            <button
+              class="btn btn-primary"
+              (click)="sendForAcceptance()"
+              jhiTranslate="hospitalAssetApp.repairTicket.workflow.sendForAcceptance"
+            >
+              Chuyển nghiệm thu
+            </button>
+          }
+          @if (canAccept()) {
+            <textarea class="form-control mb-2" [(ngModel)]="actionNote" placeholder="Ghi chú nghiệm thu"></textarea>
+            <button class="btn btn-success" (click)="accept()" jhiTranslate="hospitalAssetApp.repairTicket.workflow.accept">
+              Nghiệm thu đạt
+            </button>
+            <button
+              class="btn btn-warning"
+              (click)="rejectAcceptance()"
+              jhiTranslate="hospitalAssetApp.repairTicket.workflow.rejectAcceptance"
+            >
+              Nghiệm thu không đạt
+            </button>
+          }
+          @if (canCancel()) {
+            <button class="btn btn-danger" (click)="cancel()" jhiTranslate="hospitalAssetApp.repairTicket.workflow.cancel">Báo hủy</button>
+          }
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-info" (click)="previousState()">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Quay lại</span>
+      </button>
+      @if (t.status === 'CREATED') {
+        <button type="button" class="btn btn-primary ms-2" [routerLink]="['/repair-ticket', t.id, 'edit']">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Sửa</span>
+        </button>
+      }
+    }
+  </div>
+</div>

@@ -1,0 +1,52 @@
+{
+  "hospitalAssetApp": {
+    "repairTicket": {
+      "home": {
+        "title": "Repair Tickets",
+        "subtitle": "Asset repair workflow management",
+        "createLabel": "Create ticket",
+        "createOrEditLabel": "Create or edit repair ticket",
+        "notFound": "No repair tickets found"
+      },
+      "detail": {
+        "title": "Repair ticket detail"
+      },
+      "ticketCode": "Ticket code",
+      "reportDate": "Report date",
+      "description": "Description",
+      "status": "Status",
+      "asset": "Asset",
+      "usingDepartment": "Using department",
+      "managingDepartment": "Managing department",
+      "reportedBy": "Reported by",
+      "financeNote": "Finance note",
+      "acceptanceNote": "Acceptance note",
+      "workflow": {
+        "title": "Workflow actions",
+        "receive": "Managing dept receives",
+        "assess": "Assess repair approach",
+        "needsReplacement": "Needs replacement (finance approval)",
+        "approveFinance": "Finance approve",
+        "rejectFinance": "Finance reject",
+        "completeRepair": "Complete repair",
+        "sendForAcceptance": "Send for acceptance",
+        "accept": "Acceptance passed",
+        "rejectAcceptance": "Acceptance failed",
+        "cancel": "Cancel / dispose"
+      }
+    },
+    "RepairTicketStatus": {
+      "null": "",
+      "CREATED": "Created",
+      "RECEIVED": "Received by manager",
+      "PENDING_FINANCE": "Pending finance",
+      "FINANCE_REJECTED": "Finance rejected",
+      "IN_REPAIR": "In repair",
+      "REPAIR_COMPLETED": "Repair completed",
+      "PENDING_ACCEPTANCE": "Pending acceptance",
+      "ACCEPTANCE_FAILED": "Acceptance failed",
+      "COMPLETED": "Completed",
+      "CANCELLED": "Cancelled"
+    }
+  }
+}

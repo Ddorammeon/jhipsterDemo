@@ -20,7 +20,8 @@
         "asset": "Asset",
         "assetServiceRecord": "Asset Service Record",
         "transferRecord": "Transfer Record",
-        "inventoryCheck": "Inventory Check"
+        "inventoryCheck": "Inventory Check",
+        "repairTicket": "Repair Ticket"
       },
       "account": {
         "main": "Account",

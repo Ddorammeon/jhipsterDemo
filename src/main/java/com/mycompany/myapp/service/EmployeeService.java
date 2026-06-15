@@ -2,6 +2,7 @@ package com.mycompany.myapp.service;
 
 import com.mycompany.myapp.domain.Employee;
 import com.mycompany.myapp.repository.EmployeeRepository;
+import com.mycompany.myapp.security.SecurityUtils;
 import com.mycompany.myapp.service.dto.EmployeeDTO;
 import com.mycompany.myapp.service.mapper.EmployeeMapper;
 import java.util.Optional;
@@ -95,6 +96,13 @@ public class EmployeeService {
     public Optional<EmployeeDTO> findOne(Long id) {
         LOG.debug("Request to get Employee : {}", id);
         return employeeRepository.findOneWithEagerRelationships(id).map(employeeMapper::toDto);
+    }
+
+    @Transactional(readOnly = true)
+    public Optional<EmployeeDTO> findCurrentEmployee() {
+        return SecurityUtils.getCurrentUserLogin()
+            .flatMap(employeeRepository::findOneByUserLoginWithEagerRelationships)
+            .map(employeeMapper::toDto);
     }
 
     /**

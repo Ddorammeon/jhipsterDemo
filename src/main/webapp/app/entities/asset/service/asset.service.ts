@@ -26,6 +26,12 @@ export type PartialUpdateRestAsset = RestOf<PartialUpdateAsset>;
 export type EntityResponseType = HttpResponse<IAsset>;
 export type EntityArrayResponseType = HttpResponse<IAsset[]>;
 
+export interface IAssetImportResult {
+  successCount: number;
+  errorCount: number;
+  errors: string[];
+}
+
 @Injectable({ providedIn: 'root' })
 export class AssetService {
   protected readonly http = inject(HttpClient);
@@ -67,6 +73,16 @@ export class AssetService {
 
   delete(id: number): Observable<HttpResponse<{}>> {
     return this.http.delete(`${this.resourceUrl}/${id}`, { observe: 'response' });
+  }
+
+  exportCsv(): Observable<Blob> {
+    return this.http.get(`${this.resourceUrl}/export`, { responseType: 'blob' });
+  }
+
+  importCsv(file: File): Observable<HttpResponse<IAssetImportResult>> {
+    const formData = new FormData();
+    formData.append('file', file);
+    return this.http.post<IAssetImportResult>(`${this.resourceUrl}/import`, formData, { observe: 'response' });
   }
 
   getAssetIdentifier(asset: Pick<IAsset, 'id'>): number {

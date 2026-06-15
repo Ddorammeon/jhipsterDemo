@@ -32,4 +32,5 @@
     <include file="config/liquibase/changelog/20260614121808_added_entity_constraints_InventoryCheck.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-constraints-changelog - JHipster will add liquibase constraints changelogs here -->
     <!-- jhipster-needle-liquibase-add-incremental-changelog - JHipster will add incremental liquibase changelogs here -->
+    <include file="config/liquibase/changelog/20260615100000_enhancements.xml" relativeToChangelogFile="false"/>
 </databaseChangeLog>

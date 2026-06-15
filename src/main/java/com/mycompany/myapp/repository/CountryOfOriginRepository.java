@@ -9,4 +9,6 @@ import org.springframework.stereotype.Repository;
  */
 @SuppressWarnings("unused")
 @Repository
-public interface CountryOfOriginRepository extends JpaRepository<CountryOfOrigin, Long>, JpaSpecificationExecutor<CountryOfOrigin> {}
+public interface CountryOfOriginRepository extends JpaRepository<CountryOfOrigin, Long>, JpaSpecificationExecutor<CountryOfOrigin> {
+    java.util.Optional<CountryOfOrigin> findByCode(String code);
+}

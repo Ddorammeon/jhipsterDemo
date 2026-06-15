@@ -1,0 +1,52 @@
+{
+  "hospitalAssetApp": {
+    "repairTicket": {
+      "home": {
+        "title": "Phiếu sửa chữa",
+        "subtitle": "Quản lý quy trình sửa chữa tài sản theo đơn vị quản lý và sử dụng",
+        "createLabel": "Tạo phiếu",
+        "createOrEditLabel": "Tạo / cập nhật phiếu sửa chữa",
+        "notFound": "Không có phiếu sửa chữa"
+      },
+      "detail": {
+        "title": "Chi tiết phiếu"
+      },
+      "ticketCode": "Mã phiếu",
+      "reportDate": "Ngày báo hỏng",
+      "description": "Mô tả hỏng hóc",
+      "status": "Trạng thái",
+      "asset": "Tài sản",
+      "usingDepartment": "Đơn vị sử dụng",
+      "managingDepartment": "Đơn vị quản lý",
+      "reportedBy": "Người báo",
+      "financeNote": "Ghi chú TCKT",
+      "acceptanceNote": "Ghi chú nghiệm thu",
+      "workflow": {
+        "title": "Quy trình xử lý",
+        "receive": "ĐV quản lý tiếp nhận",
+        "assess": "Xác định hướng xử lý",
+        "needsReplacement": "Cần thay thế (trình TCKT)",
+        "approveFinance": "TCKT duyệt",
+        "rejectFinance": "TCKT từ chối",
+        "completeRepair": "Hoàn thành sửa chữa",
+        "sendForAcceptance": "Chuyển nghiệm thu",
+        "accept": "Nghiệm thu đạt",
+        "rejectAcceptance": "Nghiệm thu không đạt",
+        "cancel": "Báo hủy"
+      }
+    },
+    "RepairTicketStatus": {
+      "null": "",
+      "CREATED": "Mới tạo",
+      "RECEIVED": "ĐV quản lý đã tiếp nhận",
+      "PENDING_FINANCE": "Chờ TCKT duyệt",
+      "FINANCE_REJECTED": "TCKT từ chối",
+      "IN_REPAIR": "Đang sửa chữa",
+      "REPAIR_COMPLETED": "Hoàn thành sửa chữa",
+      "PENDING_ACCEPTANCE": "Chờ nghiệm thu",
+      "ACCEPTANCE_FAILED": "Nghiệm thu không đạt",
+      "COMPLETED": "Hoàn thành",
+      "CANCELLED": "Đã hủy"
+    }
+  }
+}

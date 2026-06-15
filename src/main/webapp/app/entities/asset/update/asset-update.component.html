@@ -214,6 +214,37 @@
         }
 
         <div class="mb-3">
+          <label class="form-label" for="field_managingDepartment" jhiTranslate="hospitalAssetApp.asset.managingDepartment"
+            >Managing Department</label
+          >
+          <select
+            class="form-control"
+            id="field_managingDepartment"
+            data-cy="managingDepartment"
+            name="managingDepartment"
+            formControlName="managingDepartment"
+            [compareWith]="compareDepartment"
+          >
+            @if (!editForm.get('managingDepartment')!.value) {
+              <option [ngValue]="null" selected></option>
+            }
+            @for (departmentOption of departmentsSharedCollection; track $index) {
+              <option [ngValue]="departmentOption">{{ departmentOption.name }}</option>
+            }
+          </select>
+        </div>
+        @if (
+          editForm.get(['managingDepartment'])!.invalid &&
+          (editForm.get(['managingDepartment'])!.dirty || editForm.get(['managingDepartment'])!.touched)
+        ) {
+          <div>
+            @if (editForm.get(['managingDepartment'])?.errors?.required) {
+              <small class="form-text text-danger" jhiTranslate="entity.validation.required">Trường này bắt buộc phải nhập.</small>
+            }
+          </div>
+        }
+
+        <div class="mb-3">
           <label class="form-label" for="field_location" jhiTranslate="hospitalAssetApp.asset.location">Location</label>
           <select
             class="form-control"

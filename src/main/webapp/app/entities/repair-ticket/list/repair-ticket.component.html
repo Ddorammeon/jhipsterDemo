@@ -1,0 +1,80 @@
+<div class="page-panel">
+  <div id="page-heading">
+    <div>
+      <h2 class="page-title" jhiTranslate="hospitalAssetApp.repairTicket.home.title">Phiếu sửa chữa</h2>
+      <p class="page-subtitle" jhiTranslate="hospitalAssetApp.repairTicket.home.subtitle">Quản lý quy trình sửa chữa tài sản</p>
+    </div>
+    <div class="d-flex gap-2">
+      <button class="btn btn-outline-primary" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="entity.action.refresh">Làm mới</span>
+      </button>
+      <button class="btn btn-primary" [routerLink]="['/repair-ticket/new']">
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="hospitalAssetApp.repairTicket.home.createLabel">Tạo phiếu</span>
+      </button>
+    </div>
+  </div>
+
+  <jhi-alert-error />
+  <jhi-alert />
+
+  @if (repairTickets().length === 0) {
+    <div class="alert alert-warning">
+      <span jhiTranslate="hospitalAssetApp.repairTicket.home.notFound">Không có phiếu sửa chữa</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities">
+      <table class="table table-striped">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th jhiSortBy="ticketCode"><span jhiTranslate="hospitalAssetApp.repairTicket.ticketCode">Mã phiếu</span></th>
+            <th jhiSortBy="reportDate"><span jhiTranslate="hospitalAssetApp.repairTicket.reportDate">Ngày báo</span></th>
+            <th jhiSortBy="asset.code"><span jhiTranslate="hospitalAssetApp.repairTicket.asset">Tài sản</span></th>
+            <th jhiSortBy="usingDepartment.name"><span jhiTranslate="hospitalAssetApp.repairTicket.usingDepartment">ĐV sử dụng</span></th>
+            <th jhiSortBy="managingDepartment.name">
+              <span jhiTranslate="hospitalAssetApp.repairTicket.managingDepartment">ĐV quản lý</span>
+            </th>
+            <th jhiSortBy="status"><span jhiTranslate="hospitalAssetApp.repairTicket.status">Trạng thái</span></th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (ticket of repairTickets(); track trackId(ticket)) {
+            <tr>
+              <td>
+                <a [routerLink]="['/repair-ticket', ticket.id, 'view']">{{ ticket.ticketCode }}</a>
+              </td>
+              <td>{{ ticket.reportDate | formatMediumDate }}</td>
+              <td>{{ ticket.asset?.code }} - {{ ticket.asset?.name }}</td>
+              <td>{{ ticket.usingDepartment?.name }}</td>
+              <td>{{ ticket.managingDepartment?.name }}</td>
+              <td>
+                <span [jhiTranslate]="'hospitalAssetApp.RepairTicketStatus.' + (ticket.status ?? 'null')">{{ ticket.status }}</span>
+              </td>
+              <td class="text-end">
+                <a [routerLink]="['/repair-ticket', ticket.id, 'view']" class="btn btn-info btn-sm">
+                  <fa-icon icon="eye"></fa-icon>
+                </a>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="d-flex justify-content-center">
+      <jhi-item-count [params]="{ page, totalItems, itemsPerPage }" />
+    </div>
+    <div class="d-flex justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [page]="page"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="navigateToPage($event)"
+      ></ngb-pagination>
+    </div>
+  }
+</div>

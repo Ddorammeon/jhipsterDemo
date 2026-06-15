@@ -32,9 +32,16 @@ public class InventoryCheckQueryService extends QueryService<InventoryCheck> {
 
     private final InventoryCheckMapper inventoryCheckMapper;
 
-    public InventoryCheckQueryService(InventoryCheckRepository inventoryCheckRepository, InventoryCheckMapper inventoryCheckMapper) {
+    private final DepartmentAccessService departmentAccessService;
+
+    public InventoryCheckQueryService(
+        InventoryCheckRepository inventoryCheckRepository,
+        InventoryCheckMapper inventoryCheckMapper,
+        DepartmentAccessService departmentAccessService
+    ) {
         this.inventoryCheckRepository = inventoryCheckRepository;
         this.inventoryCheckMapper = inventoryCheckMapper;
+        this.departmentAccessService = departmentAccessService;
     }
 
     /**
@@ -83,6 +90,6 @@ public class InventoryCheckQueryService extends QueryService<InventoryCheck> {
                 buildSpecification(criteria.getCheckedById(), root -> root.join(InventoryCheck_.checkedBy, JoinType.LEFT).get(Employee_.id))
             );
         }
-        return specification;
+        return specification.and(departmentAccessService.inventoryCheckScopeSpecification());
     }
 }

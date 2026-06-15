@@ -25,12 +25,16 @@ public class AssetServiceRecordService {
 
     private final AssetServiceRecordMapper assetServiceRecordMapper;
 
+    private final DepartmentAccessService departmentAccessService;
+
     public AssetServiceRecordService(
         AssetServiceRecordRepository assetServiceRecordRepository,
-        AssetServiceRecordMapper assetServiceRecordMapper
+        AssetServiceRecordMapper assetServiceRecordMapper,
+        DepartmentAccessService departmentAccessService
     ) {
         this.assetServiceRecordRepository = assetServiceRecordRepository;
         this.assetServiceRecordMapper = assetServiceRecordMapper;
+        this.departmentAccessService = departmentAccessService;
     }
 
     /**
@@ -41,6 +45,7 @@ public class AssetServiceRecordService {
      */
     public AssetServiceRecordDTO save(AssetServiceRecordDTO assetServiceRecordDTO) {
         LOG.debug("Request to save AssetServiceRecord : {}", assetServiceRecordDTO);
+        departmentAccessService.assertCanAccessAsset(assetServiceRecordDTO.getAsset().getId());
         AssetServiceRecord assetServiceRecord = assetServiceRecordMapper.toEntity(assetServiceRecordDTO);
         assetServiceRecord = assetServiceRecordRepository.save(assetServiceRecord);
         return assetServiceRecordMapper.toDto(assetServiceRecord);
@@ -54,6 +59,8 @@ public class AssetServiceRecordService {
      */
     public AssetServiceRecordDTO update(AssetServiceRecordDTO assetServiceRecordDTO) {
         LOG.debug("Request to update AssetServiceRecord : {}", assetServiceRecordDTO);
+        departmentAccessService.assertCanAccessAssetServiceRecord(assetServiceRecordDTO.getId());
+        departmentAccessService.assertCanAccessAsset(assetServiceRecordDTO.getAsset().getId());
         AssetServiceRecord assetServiceRecord = assetServiceRecordMapper.toEntity(assetServiceRecordDTO);
         assetServiceRecord = assetServiceRecordRepository.save(assetServiceRecord);
         return assetServiceRecordMapper.toDto(assetServiceRecord);
@@ -71,6 +78,10 @@ public class AssetServiceRecordService {
         return assetServiceRecordRepository
             .findById(assetServiceRecordDTO.getId())
             .map(existingAssetServiceRecord -> {
+                departmentAccessService.assertCanAccessAssetServiceRecord(existingAssetServiceRecord.getId());
+                if (assetServiceRecordDTO.getAsset() != null && assetServiceRecordDTO.getAsset().getId() != null) {
+                    departmentAccessService.assertCanAccessAsset(assetServiceRecordDTO.getAsset().getId());
+                }
                 assetServiceRecordMapper.partialUpdate(existingAssetServiceRecord, assetServiceRecordDTO);
 
                 return existingAssetServiceRecord;
@@ -97,7 +108,10 @@ public class AssetServiceRecordService {
     @Transactional(readOnly = true)
     public Optional<AssetServiceRecordDTO> findOne(Long id) {
         LOG.debug("Request to get AssetServiceRecord : {}", id);
-        return assetServiceRecordRepository.findOneWithEagerRelationships(id).map(assetServiceRecordMapper::toDto);
+        return assetServiceRecordRepository
+            .findOneWithEagerRelationships(id)
+            .filter(record -> departmentAccessService.canAccessAsset(record.getAsset().getId()))
+            .map(assetServiceRecordMapper::toDto);
     }
 
     /**
@@ -107,6 +121,7 @@ public class AssetServiceRecordService {
      */
     public void delete(Long id) {
         LOG.debug("Request to delete AssetServiceRecord : {}", id);
+        departmentAccessService.assertCanAccessAssetServiceRecord(id);
         assetServiceRecordRepository.deleteById(id);
     }
 }

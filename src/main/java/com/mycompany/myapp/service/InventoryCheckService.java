@@ -25,9 +25,16 @@ public class InventoryCheckService {
 
     private final InventoryCheckMapper inventoryCheckMapper;
 
-    public InventoryCheckService(InventoryCheckRepository inventoryCheckRepository, InventoryCheckMapper inventoryCheckMapper) {
+    private final DepartmentAccessService departmentAccessService;
+
+    public InventoryCheckService(
+        InventoryCheckRepository inventoryCheckRepository,
+        InventoryCheckMapper inventoryCheckMapper,
+        DepartmentAccessService departmentAccessService
+    ) {
         this.inventoryCheckRepository = inventoryCheckRepository;
         this.inventoryCheckMapper = inventoryCheckMapper;
+        this.departmentAccessService = departmentAccessService;
     }
 
     /**
@@ -38,6 +45,8 @@ public class InventoryCheckService {
      */
     public InventoryCheckDTO save(InventoryCheckDTO inventoryCheckDTO) {
         LOG.debug("Request to save InventoryCheck : {}", inventoryCheckDTO);
+        departmentAccessService.assertCanAccessAsset(inventoryCheckDTO.getAsset().getId());
+        departmentAccessService.assertCanAccessDepartment(inventoryCheckDTO.getDepartment().getId());
         InventoryCheck inventoryCheck = inventoryCheckMapper.toEntity(inventoryCheckDTO);
         inventoryCheck = inventoryCheckRepository.save(inventoryCheck);
         return inventoryCheckMapper.toDto(inventoryCheck);
@@ -51,6 +60,9 @@ public class InventoryCheckService {
      */
     public InventoryCheckDTO update(InventoryCheckDTO inventoryCheckDTO) {
         LOG.debug("Request to update InventoryCheck : {}", inventoryCheckDTO);
+        departmentAccessService.assertCanAccessInventoryCheck(inventoryCheckDTO.getId());
+        departmentAccessService.assertCanAccessAsset(inventoryCheckDTO.getAsset().getId());
+        departmentAccessService.assertCanAccessDepartment(inventoryCheckDTO.getDepartment().getId());
         InventoryCheck inventoryCheck = inventoryCheckMapper.toEntity(inventoryCheckDTO);
         inventoryCheck = inventoryCheckRepository.save(inventoryCheck);
         return inventoryCheckMapper.toDto(inventoryCheck);
@@ -68,6 +80,13 @@ public class InventoryCheckService {
         return inventoryCheckRepository
             .findById(inventoryCheckDTO.getId())
             .map(existingInventoryCheck -> {
+                departmentAccessService.assertCanAccessInventoryCheck(existingInventoryCheck.getId());
+                if (inventoryCheckDTO.getAsset() != null && inventoryCheckDTO.getAsset().getId() != null) {
+                    departmentAccessService.assertCanAccessAsset(inventoryCheckDTO.getAsset().getId());
+                }
+                if (inventoryCheckDTO.getDepartment() != null && inventoryCheckDTO.getDepartment().getId() != null) {
+                    departmentAccessService.assertCanAccessDepartment(inventoryCheckDTO.getDepartment().getId());
+                }
                 inventoryCheckMapper.partialUpdate(existingInventoryCheck, inventoryCheckDTO);
 
                 return existingInventoryCheck;
@@ -94,7 +113,10 @@ public class InventoryCheckService {
     @Transactional(readOnly = true)
     public Optional<InventoryCheckDTO> findOne(Long id) {
         LOG.debug("Request to get InventoryCheck : {}", id);
-        return inventoryCheckRepository.findOneWithEagerRelationships(id).map(inventoryCheckMapper::toDto);
+        return inventoryCheckRepository
+            .findOneWithEagerRelationships(id)
+            .filter(departmentAccessService::canAccessInventoryCheck)
+            .map(inventoryCheckMapper::toDto);
     }
 
     /**
@@ -104,6 +126,7 @@ public class InventoryCheckService {
      */
     public void delete(Long id) {
         LOG.debug("Request to delete InventoryCheck : {}", id);
+        departmentAccessService.assertCanAccessInventoryCheck(id);
         inventoryCheckRepository.deleteById(id);
     }
 }

@@ -144,6 +144,7 @@ export class AssetUpdateComponent implements OnInit {
     this.departmentsSharedCollection = this.departmentService.addDepartmentToCollectionIfMissing<IDepartment>(
       this.departmentsSharedCollection,
       asset.department,
+      asset.managingDepartment,
     );
     this.locationsSharedCollection = this.locationService.addLocationToCollectionIfMissing<ILocation>(
       this.locationsSharedCollection,
@@ -179,7 +180,11 @@ export class AssetUpdateComponent implements OnInit {
       .pipe(map((res: HttpResponse<IDepartment[]>) => res.body ?? []))
       .pipe(
         map((departments: IDepartment[]) =>
-          this.departmentService.addDepartmentToCollectionIfMissing<IDepartment>(departments, this.asset?.department),
+          this.departmentService.addDepartmentToCollectionIfMissing<IDepartment>(
+            departments,
+            this.asset?.department,
+            this.asset?.managingDepartment,
+          ),
         ),
       )
       .subscribe((departments: IDepartment[]) => (this.departmentsSharedCollection = departments));

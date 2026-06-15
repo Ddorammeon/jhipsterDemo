@@ -31,9 +31,16 @@ public class DepartmentQueryService extends QueryService<Department> {
 
     private final DepartmentMapper departmentMapper;
 
-    public DepartmentQueryService(DepartmentRepository departmentRepository, DepartmentMapper departmentMapper) {
+    private final DepartmentAccessService departmentAccessService;
+
+    public DepartmentQueryService(
+        DepartmentRepository departmentRepository,
+        DepartmentMapper departmentMapper,
+        DepartmentAccessService departmentAccessService
+    ) {
         this.departmentRepository = departmentRepository;
         this.departmentMapper = departmentMapper;
+        this.departmentAccessService = departmentAccessService;
     }
 
     /**
@@ -80,6 +87,6 @@ public class DepartmentQueryService extends QueryService<Department> {
                 )
             );
         }
-        return specification;
+        return specification.and(departmentAccessService.departmentScopeSpecification());
     }
 }

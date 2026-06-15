@@ -46,6 +46,12 @@
                 </a>
               </li>
               <li>
+                <a class="dropdown-item" routerLink="/repair-ticket" routerLinkActive="active" (click)="collapseNavbar()">
+                  <fa-icon icon="tools" [fixedWidth]="true"></fa-icon>
+                  <span jhiTranslate="global.menu.entities.repairTicket">Phiếu sửa chữa</span>
+                </a>
+              </li>
+              <li>
                 <a class="dropdown-item" routerLink="/transfer-record" routerLinkActive="active" (click)="collapseNavbar()">
                   <fa-icon icon="exchange-alt" [fixedWidth]="true"></fa-icon>
                   <span jhiTranslate="global.menu.entities.transferRecord">Điều chuyển</span>

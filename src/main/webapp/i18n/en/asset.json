@@ -5,6 +5,8 @@
         "title": "Assets",
         "refreshListLabel": "Refresh list",
         "createLabel": "Create a new Asset",
+        "exportLabel": "Export CSV",
+        "importLabel": "Import CSV",
         "createOrEditLabel": "Create or edit a Asset",
         "notFound": "No Assets found"
       },
@@ -29,7 +31,8 @@
       "status": "Status",
       "note": "Note",
       "category": "Category",
-      "department": "Department",
+      "department": "Using Department",
+      "managingDepartment": "Managing Department",
       "location": "Location",
       "supplier": "Supplier",
       "manufacturer": "Manufacturer",

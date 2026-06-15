@@ -23,6 +23,7 @@ import org.mapstruct.*;
 public interface AssetMapper extends EntityMapper<AssetDTO, Asset> {
     @Mapping(target = "category", source = "category", qualifiedByName = "assetCategoryName")
     @Mapping(target = "department", source = "department", qualifiedByName = "departmentName")
+    @Mapping(target = "managingDepartment", source = "managingDepartment", qualifiedByName = "departmentName")
     @Mapping(target = "location", source = "location", qualifiedByName = "locationName")
     @Mapping(target = "supplier", source = "supplier", qualifiedByName = "supplierName")
     @Mapping(target = "manufacturer", source = "manufacturer", qualifiedByName = "manufacturerName")

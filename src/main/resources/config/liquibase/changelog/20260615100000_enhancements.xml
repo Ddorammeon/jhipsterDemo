@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!-- Fix auto_increment starting at 1500 (JHipster default) -->
+    <changeSet id="20260615100000-1" author="dev">
+        <sql dbms="mysql">ALTER TABLE transfer_record AUTO_INCREMENT = 100</sql>
+        <sql dbms="mysql">ALTER TABLE asset AUTO_INCREMENT = 100</sql>
+    </changeSet>
+
+    <!-- Add managing department to asset (đơn vị quản lý) -->
+    <changeSet id="20260615100000-2" author="dev">
+        <addColumn tableName="asset">
+            <column name="managing_department_id" type="bigint">
+                <constraints nullable="true"/>
+            </column>
+        </addColumn>
+        <sql>UPDATE asset SET managing_department_id = 5 WHERE managing_department_id IS NULL</sql>
+        <sql>UPDATE asset SET managing_department_id = 7 WHERE category_id = 7</sql>
+        <addNotNullConstraint tableName="asset" columnName="managing_department_id" columnDataType="bigint"/>
+        <addForeignKeyConstraint
+            baseTableName="asset"
+            baseColumnNames="managing_department_id"
+            constraintName="fk_asset__managing_department_id"
+            referencedTableName="department"
+            referencedColumnNames="id"/>
+    </changeSet>
+
+    <!-- Repair ticket entity -->
+    <changeSet id="20260615100000-3" author="dev">
+        <createTable tableName="repair_ticket">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="ticket_code" type="varchar(255)">
+                <constraints nullable="false" unique="true" uniqueConstraintName="ux_repair_ticket__ticket_code"/>
+            </column>
+            <column name="report_date" type="date">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="${clobType}">
+                <constraints nullable="true"/>
+            </column>
+            <column name="status" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="repair_type" type="varchar(255)">
+                <constraints nullable="true"/>
+            </column>
+            <column name="needs_replacement" type="boolean">
+                <constraints nullable="true"/>
+            </column>
+            <column name="finance_approved" type="boolean">
+                <constraints nullable="true"/>
+            </column>
+            <column name="finance_note" type="${clobType}">
+                <constraints nullable="true"/>
+            </column>
+            <column name="acceptance_note" type="${clobType}">
+                <constraints nullable="true"/>
+            </column>
+            <column name="completed_date" type="date">
+                <constraints nullable="true"/>
+            </column>
+            <column name="asset_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="using_department_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="managing_department_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="reported_by_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="handled_by_id" type="bigint">
+                <constraints nullable="true"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="20260615100000-4" author="dev">
+        <addForeignKeyConstraint
+            baseTableName="repair_ticket"
+            baseColumnNames="asset_id"
+            constraintName="fk_repair_ticket__asset_id"
+            referencedTableName="asset"
+            referencedColumnNames="id"/>
+        <addForeignKeyConstraint
+            baseTableName="repair_ticket"
+            baseColumnNames="using_department_id"
+            constraintName="fk_repair_ticket__using_department_id"
+            referencedTableName="department"
+            referencedColumnNames="id"/>
+        <addForeignKeyConstraint
+            baseTableName="repair_ticket"
+            baseColumnNames="managing_department_id"
+            constraintName="fk_repair_ticket__managing_department_id"
+            referencedTableName="department"
+            referencedColumnNames="id"/>
+        <addForeignKeyConstraint
+            baseTableName="repair_ticket"
+            baseColumnNames="reported_by_id"
+            constraintName="fk_repair_ticket__reported_by_id"
+            referencedTableName="employee"
+            referencedColumnNames="id"/>
+        <addForeignKeyConstraint
+            baseTableName="repair_ticket"
+            baseColumnNames="handled_by_id"
+            constraintName="fk_repair_ticket__handled_by_id"
+            referencedTableName="employee"
+            referencedColumnNames="id"/>
+    </changeSet>
+</databaseChangeLog>

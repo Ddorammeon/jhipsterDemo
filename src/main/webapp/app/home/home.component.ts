@@ -59,7 +59,7 @@ export default class HomeComponent implements OnInit, OnDestroy {
       .subscribe(account => {
         this.account.set(account);
         if (account) {
-          this.loadDashboard(account);
+          this.loadDashboard();
         } else {
           this.loading.set(false);
         }
@@ -80,7 +80,7 @@ export default class HomeComponent implements OnInit, OnDestroy {
     this.destroy$.complete();
   }
 
-  private loadDashboard(account: Account): void {
+  private loadDashboard(): void {
     this.loading.set(true);
 
     forkJoin({
@@ -94,7 +94,10 @@ export default class HomeComponent implements OnInit, OnDestroy {
       services: this.assetServiceRecordService.query({ page: 0, size: 5, sort: ['serviceDate,desc'] }),
       inventory: this.inventoryCheckService.query({ page: 0, size: 20, sort: ['checkDate,desc'] }),
       transfers: this.transferRecordService.query({ page: 0, size: 1, sort: ['transferDate,desc'] }),
-      employees: this.employeeService.query({ page: 0, size: 50, sort: ['id,asc'] }),
+      currentEmployee: this.employeeService.findCurrent().pipe(
+        map(res => res.body),
+        catchError(() => of(null)),
+      ),
     })
       .pipe(takeUntil(this.destroy$))
       .subscribe({
@@ -110,7 +113,7 @@ export default class HomeComponent implements OnInit, OnDestroy {
           this.brokenAssets.set(result.brokenList.body ?? []);
           this.recentServices.set(result.services.body ?? []);
           this.pendingInventory.set((result.inventory.body ?? []).filter(c => c.result && c.result !== 'MATCHED').slice(0, 5));
-          this.currentEmployee.set((result.employees.body ?? []).find(e => e.user?.login === account.login) ?? null);
+          this.currentEmployee.set(result.currentEmployee ?? null);
           this.loading.set(false);
         },
         error: () => this.loading.set(false),
