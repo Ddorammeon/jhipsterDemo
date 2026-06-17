@@ -1,6 +1,7 @@
 import { Injectable, SecurityContext, inject } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { TranslateService } from '@ngx-translate/core';
+import { Subject } from 'rxjs';
 
 import { translationNotFoundMessage } from 'app/config/translation.config';
 
@@ -29,12 +30,17 @@ export class AlertService {
   // unique id for each alert. Starts from 0.
   private alertId = 0;
   private alerts: Alert[] = [];
+  private readonly alertChanges = new Subject<Alert[]>();
+
+  /** Emits whenever a global alert is added or removed. */
+  readonly onAlertChange = this.alertChanges.asObservable();
 
   private readonly sanitizer = inject(DomSanitizer);
   private readonly translateService = inject(TranslateService);
 
   clear(): void {
     this.alerts = [];
+    this.alertChanges.next([...this.alerts]);
   }
 
   get(): Alert[] {
@@ -69,6 +75,10 @@ export class AlertService {
 
     (extAlerts ?? this.alerts).push(alert);
 
+    if (!extAlerts) {
+      this.alertChanges.next([...this.alerts]);
+    }
+
     if (alert.timeout > 0) {
       setTimeout(() => {
         this.closeAlert(alert.id, extAlerts ?? this.alerts);
@@ -84,6 +94,9 @@ export class AlertService {
     // if found alert then remove
     if (alertIndex >= 0) {
       alerts.splice(alertIndex, 1);
+      if (!extAlerts) {
+        this.alertChanges.next([...this.alerts]);
+      }
     }
   }
 }

@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 
 import SharedModule from 'app/shared/shared.module';
 import { FormatMediumDatePipe } from 'app/shared/date';
-import { RepairTicketStatus } from 'app/entities/enumerations/repair-ticket-status.model';
+import { AlertService } from 'app/core/util/alert.service';
 import { RepairTicketService } from '../service/repair-ticket.service';
 import { IRepairTicket, IRepairTicketAction } from '../repair-ticket.model';
 
@@ -20,6 +20,7 @@ export class RepairTicketDetailComponent implements OnInit {
   needsReplacement = false;
 
   protected repairTicketService = inject(RepairTicketService);
+  protected alertService = inject(AlertService);
 
   ngOnInit(): void {
     this.ticket.set(this.repairTicket());
@@ -35,44 +36,49 @@ export class RepairTicketDetailComponent implements OnInit {
     }
   }
 
+  showWaitingMessage(): boolean {
+    return this.ticket()?.workflowPermissions?.waitingForApproval === true;
+  }
+
+  canEdit(): boolean {
+    return this.hasAction('update');
+  }
+
   canReceive(): boolean {
-    return this.ticket()?.status === RepairTicketStatus.CREATED;
+    return this.hasAction('receive');
   }
 
   canAssess(): boolean {
-    return this.ticket()?.status === RepairTicketStatus.RECEIVED;
+    return this.hasAction('assess');
   }
 
   canApproveFinance(): boolean {
-    return this.ticket()?.status === RepairTicketStatus.PENDING_FINANCE;
+    return this.hasAction('approveFinance');
   }
 
   canCompleteRepair(): boolean {
-    const status = this.ticket()?.status;
-    return (
-      status === RepairTicketStatus.IN_REPAIR ||
-      status === RepairTicketStatus.ACCEPTANCE_FAILED ||
-      status === RepairTicketStatus.FINANCE_REJECTED
-    );
+    return this.hasAction('completeRepair');
   }
 
   canSendForAcceptance(): boolean {
-    return this.ticket()?.status === RepairTicketStatus.REPAIR_COMPLETED;
+    return this.hasAction('sendForAcceptance');
   }
 
   canAccept(): boolean {
-    return this.ticket()?.status === RepairTicketStatus.PENDING_ACCEPTANCE;
+    return this.hasAction('accept');
   }
 
   canCancel(): boolean {
-    const status = this.ticket()?.status;
-    return status !== RepairTicketStatus.COMPLETED && status !== RepairTicketStatus.CANCELLED;
+    return this.hasAction('cancel');
   }
 
   receive(): void {
     const id = this.ticket()?.id;
     if (id) {
-      this.repairTicketService.receive(id).subscribe({ next: res => this.reload(res.body) });
+      this.repairTicketService.receive(id).subscribe({
+        next: res => this.reload(res.body),
+        error: () => this.showAccessError(),
+      });
     }
   }
 
@@ -80,56 +86,93 @@ export class RepairTicketDetailComponent implements OnInit {
     const id = this.ticket()?.id;
     if (id) {
       const action: IRepairTicketAction = { needsReplacement: this.needsReplacement };
-      this.repairTicketService.assess(id, action).subscribe({ next: res => this.reload(res.body) });
+      this.repairTicketService.assess(id, action).subscribe({
+        next: res => this.reload(res.body),
+        error: () => this.showAccessError(),
+      });
     }
   }
 
   approveFinance(): void {
     const id = this.ticket()?.id;
     if (id) {
-      this.repairTicketService.approveFinance(id, { financeNote: this.actionNote }).subscribe({ next: res => this.reload(res.body) });
+      this.repairTicketService.approveFinance(id, { financeNote: this.actionNote }).subscribe({
+        next: res => this.reload(res.body),
+        error: () => this.showAccessError(),
+      });
     }
   }
 
   rejectFinance(): void {
     const id = this.ticket()?.id;
     if (id) {
-      this.repairTicketService.rejectFinance(id, { financeNote: this.actionNote }).subscribe({ next: res => this.reload(res.body) });
+      this.repairTicketService.rejectFinance(id, { financeNote: this.actionNote }).subscribe({
+        next: res => this.reload(res.body),
+        error: () => this.showAccessError(),
+      });
     }
   }
 
   completeRepair(): void {
     const id = this.ticket()?.id;
     if (id) {
-      this.repairTicketService.completeRepair(id).subscribe({ next: res => this.reload(res.body) });
+      this.repairTicketService.completeRepair(id).subscribe({
+        next: res => this.reload(res.body),
+        error: () => this.showAccessError(),
+      });
     }
   }
 
   sendForAcceptance(): void {
     const id = this.ticket()?.id;
     if (id) {
-      this.repairTicketService.sendForAcceptance(id).subscribe({ next: res => this.reload(res.body) });
+      this.repairTicketService.sendForAcceptance(id).subscribe({
+        next: res => this.reload(res.body),
+        error: () => this.showAccessError(),
+      });
     }
   }
 
   accept(): void {
     const id = this.ticket()?.id;
     if (id) {
-      this.repairTicketService.accept(id, { acceptanceNote: this.actionNote }).subscribe({ next: res => this.reload(res.body) });
+      this.repairTicketService.accept(id, { acceptanceNote: this.actionNote }).subscribe({
+        next: res => this.reload(res.body),
+        error: () => this.showAccessError(),
+      });
     }
   }
 
   rejectAcceptance(): void {
     const id = this.ticket()?.id;
     if (id) {
-      this.repairTicketService.rejectAcceptance(id, { acceptanceNote: this.actionNote }).subscribe({ next: res => this.reload(res.body) });
+      this.repairTicketService.rejectAcceptance(id, { acceptanceNote: this.actionNote }).subscribe({
+        next: res => this.reload(res.body),
+        error: () => this.showAccessError(),
+      });
     }
   }
 
   cancel(): void {
     const id = this.ticket()?.id;
     if (id) {
-      this.repairTicketService.cancel(id, { acceptanceNote: this.actionNote }).subscribe({ next: res => this.reload(res.body) });
+      this.repairTicketService.cancel(id, { acceptanceNote: this.actionNote }).subscribe({
+        next: res => this.reload(res.body),
+        error: () => this.showAccessError(),
+      });
     }
+  }
+
+  protected hasAction(action: string): boolean {
+    const allowed = this.ticket()?.workflowPermissions?.allowedActions;
+    return allowed?.includes(action) ?? false;
+  }
+
+  protected showAccessError(): void {
+    this.alertService.addAlert({
+      type: 'danger',
+      translationKey: 'hospitalAssetApp.repairTicket.workflow.accessDenied',
+      toast: true,
+    });
   }
 }

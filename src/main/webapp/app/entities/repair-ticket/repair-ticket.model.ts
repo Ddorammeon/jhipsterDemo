@@ -5,6 +5,22 @@ import { IEmployee } from 'app/entities/employee/employee.model';
 import { RepairTicketStatus } from 'app/entities/enumerations/repair-ticket-status.model';
 import { RepairType } from 'app/entities/enumerations/repair-type.model';
 
+export interface IRepairTicketWorkflowPermissions {
+  allowedActions?: string[] | null;
+  canAct?: boolean | null;
+  waitingForApproval?: boolean | null;
+  responsibleDepartmentCode?: string | null;
+  responsibleDepartmentName?: string | null;
+  currentUserRole?: string | null;
+}
+
+export interface IRepairTicketWorkflowContext {
+  role?: string | null;
+  canCreate?: boolean | null;
+  departmentCode?: string | null;
+  departmentName?: string | null;
+}
+
 export interface IRepairTicket {
   id: number;
   ticketCode?: string | null;
@@ -22,6 +38,7 @@ export interface IRepairTicket {
   managingDepartment?: Pick<IDepartment, 'id' | 'name'> | null;
   reportedBy?: Pick<IEmployee, 'id' | 'fullName'> | null;
   handledBy?: Pick<IEmployee, 'id' | 'fullName'> | null;
+  workflowPermissions?: IRepairTicketWorkflowPermissions | null;
 }
 
 export type NewRepairTicket = Omit<IRepairTicket, 'id'> & { id: null };

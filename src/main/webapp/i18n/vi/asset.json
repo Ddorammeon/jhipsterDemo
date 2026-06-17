@@ -8,7 +8,10 @@
         "createLabel": "Thêm tài sản",
         "exportLabel": "Xuất CSV",
         "importLabel": "Nhập CSV",
-        "importSuccess": "Nhập thành công {{ success }} dòng, lỗi {{ error }} dòng",
+        "importSuccess": "Nhập thành công {{ success }} dòng",
+        "importPartial": "Nhập một phần: thành công {{ success }} dòng, lỗi {{ error }} dòng",
+        "importFailed": "Nhập CSV thất bại",
+        "exportSuccess": "Xuất CSV thành công",
         "createOrEditLabel": "Thêm mới hoặc cập nhật tài sản",
         "notFound": "Không tìm thấy tài sản nào"
       },

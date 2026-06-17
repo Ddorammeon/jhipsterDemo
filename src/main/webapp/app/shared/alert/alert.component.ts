@@ -1,6 +1,7 @@
 import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { Subscription } from 'rxjs';
 
 import { Alert, AlertService } from 'app/core/util/alert.service';
 
@@ -13,9 +14,11 @@ export class AlertComponent implements OnInit, OnDestroy {
   alerts = signal<Alert[]>([]);
 
   private readonly alertService = inject(AlertService);
+  private alertSubscription: Subscription | null = null;
 
   ngOnInit(): void {
     this.alerts.set(this.alertService.get());
+    this.alertSubscription = this.alertService.onAlertChange.subscribe(alerts => this.alerts.set(alerts));
   }
 
   setClasses(alert: Alert): Record<string, boolean> {
@@ -27,6 +30,7 @@ export class AlertComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.alertSubscription?.unsubscribe();
     this.alertService.clear();
   }
 

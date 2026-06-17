@@ -7,6 +7,7 @@ import com.mycompany.myapp.domain.enumeration.RepairType;
 import com.mycompany.myapp.repository.*;
 import com.mycompany.myapp.service.dto.RepairTicketActionDTO;
 import com.mycompany.myapp.service.dto.RepairTicketDTO;
+import com.mycompany.myapp.service.dto.RepairTicketWorkflowContextDTO;
 import com.mycompany.myapp.service.mapper.RepairTicketMapper;
 import com.mycompany.myapp.web.rest.errors.BadRequestAlertException;
 import java.time.LocalDate;
@@ -31,6 +32,7 @@ public class RepairTicketService {
     private final DepartmentRepository departmentRepository;
     private final EmployeeRepository employeeRepository;
     private final DepartmentAccessService departmentAccessService;
+    private final RepairTicketAccessService repairTicketAccessService;
 
     public RepairTicketService(
         RepairTicketRepository repairTicketRepository,
@@ -38,7 +40,8 @@ public class RepairTicketService {
         AssetRepository assetRepository,
         DepartmentRepository departmentRepository,
         EmployeeRepository employeeRepository,
-        DepartmentAccessService departmentAccessService
+        DepartmentAccessService departmentAccessService,
+        RepairTicketAccessService repairTicketAccessService
     ) {
         this.repairTicketRepository = repairTicketRepository;
         this.repairTicketMapper = repairTicketMapper;
@@ -46,6 +49,7 @@ public class RepairTicketService {
         this.departmentRepository = departmentRepository;
         this.employeeRepository = employeeRepository;
         this.departmentAccessService = departmentAccessService;
+        this.repairTicketAccessService = repairTicketAccessService;
     }
 
     public RepairTicketDTO save(RepairTicketDTO dto) {
@@ -55,6 +59,7 @@ public class RepairTicketService {
         }
         Asset asset = loadAsset(dto.getAsset().getId());
         departmentAccessService.assertCanAccessAsset(asset.getId());
+        repairTicketAccessService.assertCanCreateForAsset(asset.getDepartment().getId());
         if (asset.getManagingDepartment() == null) {
             throw new BadRequestAlertException("Asset must have a managing department", "asset", "managingdepartmentnull");
         }
@@ -75,31 +80,38 @@ public class RepairTicketService {
         assetRepository.save(asset);
 
         ticket = repairTicketRepository.save(ticket);
-        return repairTicketMapper.toDto(ticket);
+        return enrichDto(repairTicketMapper.toDto(ticket));
     }
 
     public RepairTicketDTO update(RepairTicketDTO dto) {
         LOG.debug("Request to update RepairTicket : {}", dto);
         RepairTicket existing = loadTicket(dto.getId());
+        repairTicketAccessService.assertCanPerform(existing, RepairTicketAccessService.RepairWorkflowAction.UPDATE);
         if (existing.getStatus() != RepairTicketStatus.CREATED) {
             throw new BadRequestAlertException("Only CREATED tickets can be edited", ENTITY_NAME, "statusinvalid");
         }
         repairTicketMapper.partialUpdate(existing, dto);
-        return repairTicketMapper.toDto(repairTicketRepository.save(existing));
+        return enrichDto(repairTicketMapper.toDto(repairTicketRepository.save(existing)));
     }
 
     @Transactional(readOnly = true)
     public Page<RepairTicketDTO> findAll(Pageable pageable) {
-        return repairTicketRepository.findAllWithEagerRelationships(pageable).map(repairTicketMapper::toDto);
+        return repairTicketRepository.findAllWithEagerRelationships(pageable).map(ticket -> enrichDto(repairTicketMapper.toDto(ticket)));
     }
 
     @Transactional(readOnly = true)
     public Optional<RepairTicketDTO> findOne(Long id) {
-        return repairTicketRepository.findOneWithEagerRelationships(id).map(repairTicketMapper::toDto);
+        return repairTicketRepository.findOneWithEagerRelationships(id).map(ticket -> enrichDto(repairTicketMapper.toDto(ticket)));
+    }
+
+    @Transactional(readOnly = true)
+    public RepairTicketWorkflowContextDTO getWorkflowContext() {
+        return repairTicketAccessService.getWorkflowContext();
     }
 
     public void delete(Long id) {
         RepairTicket ticket = loadTicket(id);
+        repairTicketAccessService.assertCanPerform(ticket, RepairTicketAccessService.RepairWorkflowAction.DELETE);
         if (ticket.getStatus() != RepairTicketStatus.CREATED) {
             throw new BadRequestAlertException("Only CREATED tickets can be deleted", ENTITY_NAME, "statusinvalid");
         }
@@ -109,6 +121,7 @@ public class RepairTicketService {
     /** Đơn vị quản lý tiếp nhận kiểm tra */
     public RepairTicketDTO receive(Long id, RepairTicketActionDTO action) {
         RepairTicket ticket = loadTicket(id);
+        repairTicketAccessService.assertCanPerform(ticket, RepairTicketAccessService.RepairWorkflowAction.RECEIVE);
         assertStatus(ticket, RepairTicketStatus.CREATED);
         ticket.setStatus(RepairTicketStatus.RECEIVED);
         setHandledBy(ticket, action);
@@ -118,6 +131,7 @@ public class RepairTicketService {
     /** Xác định cần thay thế -> trình TCKT hoặc sửa chữa trực tiếp */
     public RepairTicketDTO assess(Long id, RepairTicketActionDTO action) {
         RepairTicket ticket = loadTicket(id);
+        repairTicketAccessService.assertCanPerform(ticket, RepairTicketAccessService.RepairWorkflowAction.ASSESS);
         assertStatus(ticket, RepairTicketStatus.RECEIVED);
         boolean needsReplacement = Boolean.TRUE.equals(action.getNeedsReplacement());
         ticket.setNeedsReplacement(needsReplacement);
@@ -138,6 +152,7 @@ public class RepairTicketService {
     /** TCKT duyệt thay thế */
     public RepairTicketDTO approveFinance(Long id, RepairTicketActionDTO action) {
         RepairTicket ticket = loadTicket(id);
+        repairTicketAccessService.assertCanPerform(ticket, RepairTicketAccessService.RepairWorkflowAction.APPROVE_FINANCE);
         assertStatus(ticket, RepairTicketStatus.PENDING_FINANCE);
         ticket.setFinanceApproved(true);
         ticket.setFinanceNote(action.getFinanceNote());
@@ -148,6 +163,7 @@ public class RepairTicketService {
     /** TCKT từ chối */
     public RepairTicketDTO rejectFinance(Long id, RepairTicketActionDTO action) {
         RepairTicket ticket = loadTicket(id);
+        repairTicketAccessService.assertCanPerform(ticket, RepairTicketAccessService.RepairWorkflowAction.REJECT_FINANCE);
         assertStatus(ticket, RepairTicketStatus.PENDING_FINANCE);
         ticket.setFinanceApproved(false);
         ticket.setFinanceNote(action.getFinanceNote());
@@ -158,6 +174,7 @@ public class RepairTicketService {
     /** Hoàn thành sửa chữa / thay thế */
     public RepairTicketDTO completeRepair(Long id, RepairTicketActionDTO action) {
         RepairTicket ticket = loadTicket(id);
+        repairTicketAccessService.assertCanPerform(ticket, RepairTicketAccessService.RepairWorkflowAction.COMPLETE_REPAIR);
         if (
             ticket.getStatus() != RepairTicketStatus.IN_REPAIR &&
             ticket.getStatus() != RepairTicketStatus.ACCEPTANCE_FAILED &&
@@ -173,6 +190,7 @@ public class RepairTicketService {
     /** Chuyển đơn vị sử dụng nghiệm thu */
     public RepairTicketDTO sendForAcceptance(Long id) {
         RepairTicket ticket = loadTicket(id);
+        repairTicketAccessService.assertCanPerform(ticket, RepairTicketAccessService.RepairWorkflowAction.SEND_FOR_ACCEPTANCE);
         assertStatus(ticket, RepairTicketStatus.REPAIR_COMPLETED);
         ticket.setStatus(RepairTicketStatus.PENDING_ACCEPTANCE);
         Asset asset = ticket.getAsset();
@@ -184,6 +202,7 @@ public class RepairTicketService {
     /** Đơn vị SD nghiệm thu đạt */
     public RepairTicketDTO accept(Long id, RepairTicketActionDTO action) {
         RepairTicket ticket = loadTicket(id);
+        repairTicketAccessService.assertCanPerform(ticket, RepairTicketAccessService.RepairWorkflowAction.ACCEPT);
         assertStatus(ticket, RepairTicketStatus.PENDING_ACCEPTANCE);
         ticket.setAcceptanceNote(action.getAcceptanceNote());
         ticket.setStatus(RepairTicketStatus.COMPLETED);
@@ -197,6 +216,7 @@ public class RepairTicketService {
     /** Đơn vị SD nghiệm thu không đạt */
     public RepairTicketDTO rejectAcceptance(Long id, RepairTicketActionDTO action) {
         RepairTicket ticket = loadTicket(id);
+        repairTicketAccessService.assertCanPerform(ticket, RepairTicketAccessService.RepairWorkflowAction.REJECT_ACCEPTANCE);
         assertStatus(ticket, RepairTicketStatus.PENDING_ACCEPTANCE);
         ticket.setAcceptanceNote(action.getAcceptanceNote());
         ticket.setStatus(RepairTicketStatus.ACCEPTANCE_FAILED);
@@ -206,6 +226,7 @@ public class RepairTicketService {
     /** Báo hủy - không sửa được */
     public RepairTicketDTO cancel(Long id, RepairTicketActionDTO action) {
         RepairTicket ticket = loadTicket(id);
+        repairTicketAccessService.assertCanPerform(ticket, RepairTicketAccessService.RepairWorkflowAction.CANCEL);
         if (ticket.getStatus() == RepairTicketStatus.COMPLETED || ticket.getStatus() == RepairTicketStatus.CANCELLED) {
             throw invalidStatus(ticket);
         }
@@ -248,7 +269,18 @@ public class RepairTicketService {
     }
 
     private RepairTicketDTO saveAndReturn(RepairTicket ticket) {
-        return repairTicketMapper.toDto(repairTicketRepository.save(ticket));
+        return enrichDto(repairTicketMapper.toDto(repairTicketRepository.save(ticket)));
+    }
+
+    private RepairTicketDTO enrichDto(RepairTicketDTO dto) {
+        if (dto.getId() == null) {
+            return dto;
+        }
+        RepairTicket ticket = repairTicketRepository
+            .findOneWithEagerRelationships(dto.getId())
+            .orElseThrow(() -> new BadRequestAlertException("Entity not found", ENTITY_NAME, "idnotfound"));
+        dto.setWorkflowPermissions(repairTicketAccessService.buildPermissions(ticket));
+        return dto;
     }
 
     private String generateTicketCode() {

@@ -21,6 +21,7 @@ import { IRepairTicket } from '../repair-ticket.model';
 export class RepairTicketComponent implements OnInit {
   subscription: Subscription | null = null;
   repairTickets = signal<IRepairTicket[]>([]);
+  canCreate = signal(false);
   isLoading = false;
   sortState = sortStateSignal({});
   itemsPerPage = ITEMS_PER_PAGE;
@@ -36,6 +37,9 @@ export class RepairTicketComponent implements OnInit {
   trackId = (item: IRepairTicket): number => this.repairTicketService.getRepairTicketIdentifier(item);
 
   ngOnInit(): void {
+    this.repairTicketService.getWorkflowContext().subscribe({
+      next: res => this.canCreate.set(res.body?.canCreate ?? false),
+    });
     this.subscription = combineLatest([this.activatedRoute.queryParamMap, this.activatedRoute.data])
       .pipe(
         tap(([params, data]) => this.fillComponentAttributeFromRoute(params, data)),

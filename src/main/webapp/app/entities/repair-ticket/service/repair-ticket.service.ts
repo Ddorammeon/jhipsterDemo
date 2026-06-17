@@ -6,7 +6,7 @@ import dayjs from 'dayjs/esm';
 import { ApplicationConfigService } from 'app/core/config/application-config.service';
 import { createRequestOption } from 'app/core/request/request-util';
 import { DATE_FORMAT } from 'app/config/input.constants';
-import { IRepairTicket, IRepairTicketAction, NewRepairTicket } from '../repair-ticket.model';
+import { IRepairTicket, IRepairTicketAction, IRepairTicketWorkflowContext, NewRepairTicket } from '../repair-ticket.model';
 
 type RestOf<T extends IRepairTicket | NewRepairTicket> = Omit<T, 'reportDate' | 'completedDate'> & {
   reportDate?: string | null;
@@ -17,6 +17,7 @@ export type RestRepairTicket = RestOf<IRepairTicket>;
 export type NewRestRepairTicket = RestOf<NewRepairTicket>;
 export type EntityResponseType = HttpResponse<IRepairTicket>;
 export type EntityArrayResponseType = HttpResponse<IRepairTicket[]>;
+export type WorkflowContextResponseType = HttpResponse<IRepairTicketWorkflowContext>;
 
 @Injectable({ providedIn: 'root' })
 export class RepairTicketService {
@@ -47,6 +48,10 @@ export class RepairTicketService {
     return this.http
       .get<RestRepairTicket[]>(this.resourceUrl, { params: options, observe: 'response' })
       .pipe(map(res => this.convertResponseArrayFromServer(res)));
+  }
+
+  getWorkflowContext(): Observable<WorkflowContextResponseType> {
+    return this.http.get<IRepairTicketWorkflowContext>(`${this.resourceUrl}/workflow-context`, { observe: 'response' });
   }
 
   delete(id: number): Observable<HttpResponse<{}>> {

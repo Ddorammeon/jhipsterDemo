@@ -7,6 +7,10 @@
         "createLabel": "Create a new Asset",
         "exportLabel": "Export CSV",
         "importLabel": "Import CSV",
+        "importSuccess": "Imported {{ success }} row(s) successfully",
+        "importPartial": "Partial import: {{ success }} succeeded, {{ error }} failed",
+        "importFailed": "CSV import failed",
+        "exportSuccess": "CSV exported successfully",
         "createOrEditLabel": "Create or edit a Asset",
         "notFound": "No Assets found"
       },

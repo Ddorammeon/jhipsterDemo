@@ -4,6 +4,7 @@ import com.mycompany.myapp.repository.RepairTicketRepository;
 import com.mycompany.myapp.service.RepairTicketService;
 import com.mycompany.myapp.service.dto.RepairTicketActionDTO;
 import com.mycompany.myapp.service.dto.RepairTicketDTO;
+import com.mycompany.myapp.service.dto.RepairTicketWorkflowContextDTO;
 import com.mycompany.myapp.web.rest.errors.BadRequestAlertException;
 import jakarta.validation.Valid;
 import java.net.URI;
@@ -72,6 +73,11 @@ public class RepairTicketResource {
         return ResponseEntity.ok()
             .headers(HeaderUtil.createEntityUpdateAlert(applicationName, true, ENTITY_NAME, repairTicketDTO.getId().toString()))
             .body(repairTicketDTO);
+    }
+
+    @GetMapping("/workflow-context")
+    public ResponseEntity<RepairTicketWorkflowContextDTO> getWorkflowContext() {
+        return ResponseEntity.ok(repairTicketService.getWorkflowContext());
     }
 
     @GetMapping("")

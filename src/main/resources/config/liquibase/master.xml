@@ -33,4 +33,5 @@
     <!-- jhipster-needle-liquibase-add-constraints-changelog - JHipster will add liquibase constraints changelogs here -->
     <!-- jhipster-needle-liquibase-add-incremental-changelog - JHipster will add incremental liquibase changelogs here -->
     <include file="config/liquibase/changelog/20260615100000_enhancements.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260615120000_repair_ticket_roles.xml" relativeToChangelogFile="false"/>
 </databaseChangeLog>

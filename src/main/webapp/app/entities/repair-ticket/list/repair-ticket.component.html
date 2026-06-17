@@ -9,7 +9,7 @@
         <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
         <span jhiTranslate="entity.action.refresh">Làm mới</span>
       </button>
-      <button class="btn btn-primary" [routerLink]="['/repair-ticket/new']">
+      <button class="btn btn-primary" [routerLink]="['/repair-ticket/new']" [disabled]="!canCreate()">
         <fa-icon icon="plus"></fa-icon>
         <span jhiTranslate="hospitalAssetApp.repairTicket.home.createLabel">Tạo phiếu</span>
       </button>

@@ -14,11 +14,10 @@ import { ITEMS_PER_PAGE, PAGE_HEADER, TOTAL_COUNT_RESPONSE_HEADER } from 'app/co
 import { DEFAULT_SORT_DATA, ITEM_DELETED_EVENT, SORT } from 'app/config/navigation.constants';
 import { DataUtils } from 'app/core/util/data-util.service';
 import { FilterComponent, FilterOptions, IFilterOption, IFilterOptions } from 'app/shared/filter';
-import { AssetService, EntityArrayResponseType } from '../service/asset.service';
+import { AssetService, EntityArrayResponseType, IAssetImportResult } from '../service/asset.service';
 import { AssetDeleteDialogComponent } from '../delete/asset-delete-dialog.component';
 import { IAsset } from '../asset.model';
-import { EventManager, EventWithContent } from 'app/core/util/event-manager.service';
-import { AlertError } from 'app/shared/alert/alert-error.model';
+import { AlertService } from 'app/core/util/alert.service';
 
 @Component({
   selector: 'jhi-asset',
@@ -53,7 +52,7 @@ export class AssetComponent implements OnInit {
   protected dataUtils = inject(DataUtils);
   protected modalService = inject(NgbModal);
   protected ngZone = inject(NgZone);
-  protected eventManager = inject(EventManager);
+  protected alertService = inject(AlertService);
 
   trackId = (item: IAsset): number => this.assetService.getAssetIdentifier(item);
 
@@ -102,6 +101,11 @@ export class AssetComponent implements OnInit {
         link.download = `assets-${new Date().toISOString().slice(0, 10)}.csv`;
         link.click();
         window.URL.revokeObjectURL(url);
+        this.alertService.addAlert({
+          type: 'success',
+          translationKey: 'hospitalAssetApp.asset.home.exportSuccess',
+          toast: true,
+        });
       },
     });
   }
@@ -116,21 +120,47 @@ export class AssetComponent implements OnInit {
       next: res => {
         const result = res.body;
         if (result) {
-          this.eventManager.broadcast(
-            new EventWithContent<AlertError>('hospitalAssetApp.success', {
-              message: `Nhập thành công ${result.successCount} dòng, lỗi ${result.errorCount} dòng`,
-            }),
-          );
-          if (result.errors?.length) {
-            console.warn('Import errors:', result.errors);
-          }
+          this.showImportResult(result);
         }
         this.load();
         input.value = '';
       },
       error: () => {
+        this.alertService.addAlert({
+          type: 'danger',
+          translationKey: 'hospitalAssetApp.asset.home.importFailed',
+          toast: true,
+        });
         input.value = '';
       },
+    });
+  }
+
+  protected showImportResult(result: IAssetImportResult): void {
+    if (result.successCount > 0 && result.errorCount === 0) {
+      this.alertService.addAlert({
+        type: 'success',
+        translationKey: 'hospitalAssetApp.asset.home.importSuccess',
+        translationParams: { success: result.successCount, error: result.errorCount },
+        toast: true,
+      });
+      return;
+    }
+    if (result.successCount > 0) {
+      this.alertService.addAlert({
+        type: 'warning',
+        translationKey: 'hospitalAssetApp.asset.home.importPartial',
+        translationParams: { success: result.successCount, error: result.errorCount },
+        message: result.errors?.join('\n'),
+        toast: true,
+      });
+      return;
+    }
+    this.alertService.addAlert({
+      type: 'danger',
+      translationKey: 'hospitalAssetApp.asset.home.importFailed',
+      message: result.errors?.join('\n'),
+      toast: true,
     });
   }
 

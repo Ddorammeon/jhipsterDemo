@@ -7,12 +7,20 @@ import com.mycompany.myapp.service.criteria.AssetCriteria;
 import com.mycompany.myapp.service.dto.*;
 import com.mycompany.myapp.service.mapper.*;
 import com.mycompany.myapp.web.rest.errors.BadRequestAlertException;
-import java.io.*;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.io.PushbackInputStream;
+import java.io.Reader;
 import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.*;
+import java.util.Optional;
 import org.apache.commons.csv.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -27,6 +35,13 @@ public class AssetImportExportService {
 
     private static final Logger LOG = LoggerFactory.getLogger(AssetImportExportService.class);
     private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ISO_LOCAL_DATE;
+    private static final List<DateTimeFormatter> DATE_FORMATS = List.of(
+        DateTimeFormatter.ISO_LOCAL_DATE,
+        DateTimeFormatter.ofPattern("d/M/uuuu"),
+        DateTimeFormatter.ofPattern("M/d/uuuu"),
+        DateTimeFormatter.ofPattern("d-M-uuuu"),
+        DateTimeFormatter.ofPattern("uuuu/M/d")
+    );
 
     private static final String[] EXPORT_HEADERS = {
         "code",
@@ -145,18 +160,22 @@ public class AssetImportExportService {
 
         AssetImportResultDTO result = new AssetImportResultDTO();
         try (
-            Reader reader = new InputStreamReader(file.getInputStream(), StandardCharsets.UTF_8);
+            Reader reader = openUtf8ReaderWithoutBom(file.getInputStream());
             CSVParser parser = CSVFormat.DEFAULT.builder()
                 .setHeader()
                 .setSkipHeaderRecord(true)
                 .setIgnoreHeaderCase(true)
                 .setTrim(true)
+                .setIgnoreEmptyLines(true)
                 .build()
                 .parse(reader)
         ) {
             int rowNum = 1;
             for (CSVRecord record : parser) {
                 rowNum++;
+                if (isBlankRow(record)) {
+                    continue;
+                }
                 try {
                     importRow(record);
                     result.setSuccessCount(result.getSuccessCount() + 1);
@@ -168,6 +187,27 @@ public class AssetImportExportService {
             }
         }
         return result;
+    }
+
+    private Reader openUtf8ReaderWithoutBom(InputStream inputStream) throws IOException {
+        PushbackInputStream pushbackInputStream = new PushbackInputStream(inputStream, 3);
+        byte[] bom = new byte[3];
+        int read = pushbackInputStream.read(bom, 0, bom.length);
+        if (!(read >= 3 && bom[0] == (byte) 0xEF && bom[1] == (byte) 0xBB && bom[2] == (byte) 0xBF)) {
+            if (read > 0) {
+                pushbackInputStream.unread(bom, 0, read);
+            }
+        }
+        return new InputStreamReader(pushbackInputStream, StandardCharsets.UTF_8);
+    }
+
+    private boolean isBlankRow(CSVRecord record) {
+        for (String value : record) {
+            if (value != null && !value.isBlank()) {
+                return false;
+            }
+        }
+        return true;
     }
 
     private void importRow(CSVRecord record) {
@@ -188,24 +228,23 @@ public class AssetImportExportService {
         dto.setNote(get(record, "note"));
         dto.setCategory(
             assetCategoryMapper.toDto(
-                assetCategoryRepository
-                    .findByCode(required(record, "categoryCode"))
-                    .orElseThrow(() -> new IllegalArgumentException("Không tìm thấy loại tài sản: " + get(record, "categoryCode")))
+                findCategory(required(record, "categoryCode")).orElseThrow(() ->
+                    new IllegalArgumentException("Không tìm thấy loại tài sản: " + get(record, "categoryCode"))
+                )
             )
         );
         dto.setDepartment(
             departmentMapper.toDto(
-                departmentRepository
-                    .findByCode(required(record, "departmentCode"))
-                    .orElseThrow(() -> new IllegalArgumentException("Không tìm thấy đơn vị sử dụng: " + get(record, "departmentCode")))
+                findDepartment(required(record, "departmentCode")).orElseThrow(() ->
+                    new IllegalArgumentException("Không tìm thấy đơn vị sử dụng: " + get(record, "departmentCode"))
+                )
             )
         );
         String managingCode = get(record, "managingDepartmentCode");
+        String managingRef = managingCode != null && !managingCode.isBlank() ? managingCode : required(record, "departmentCode");
         dto.setManagingDepartment(
             departmentMapper.toDto(
-                departmentRepository
-                    .findByCode(managingCode != null && !managingCode.isBlank() ? managingCode : required(record, "departmentCode"))
-                    .orElseThrow(() -> new IllegalArgumentException("Không tìm thấy đơn vị quản lý"))
+                findDepartment(managingRef).orElseThrow(() -> new IllegalArgumentException("Không tìm thấy đơn vị quản lý: " + managingRef))
             )
         );
         setOptionalLocation(record, dto);
@@ -260,27 +299,78 @@ public class AssetImportExportService {
         }
     }
 
+    private Optional<AssetCategory> findCategory(String value) {
+        Optional<AssetCategory> byCode = assetCategoryRepository.findByCode(value);
+        if (byCode.isPresent()) {
+            return byCode;
+        }
+        return findByNumericId(value).flatMap(assetCategoryRepository::findById);
+    }
+
+    private Optional<Department> findDepartment(String value) {
+        Optional<Department> byCode = departmentRepository.findByCode(value);
+        if (byCode.isPresent()) {
+            return byCode;
+        }
+        return findByNumericId(value).flatMap(departmentRepository::findById);
+    }
+
+    private Optional<Long> findByNumericId(String value) {
+        try {
+            return Optional.of(Long.parseLong(value.trim()));
+        } catch (NumberFormatException e) {
+            return Optional.empty();
+        }
+    }
+
     private String required(CSVRecord record, String column) {
         String value = get(record, column);
         if (value == null || value.isBlank()) {
             throw new IllegalArgumentException("Thiếu trường bắt buộc: " + column);
         }
-        return value;
+        return value.trim();
     }
 
     private String get(CSVRecord record, String column) {
-        try {
-            return record.isMapped(column) ? record.get(column) : null;
-        } catch (IllegalArgumentException e) {
+        String normalizedColumn = normalizeHeader(column);
+        if (record.isMapped(normalizedColumn)) {
+            return trimToNull(record.get(normalizedColumn));
+        }
+        if (record.isMapped(column)) {
+            return trimToNull(record.get(column));
+        }
+        // Handle BOM-prefixed header from Excel-exported files
+        if (record.isMapped("\uFEFF" + column)) {
+            return trimToNull(record.get("\uFEFF" + column));
+        }
+        return null;
+    }
+
+    private String normalizeHeader(String column) {
+        return column == null ? "" : column.replace("\uFEFF", "").trim();
+    }
+
+    private String trimToNull(String value) {
+        if (value == null) {
             return null;
         }
+        String trimmed = value.trim();
+        return trimmed.isEmpty() ? null : trimmed;
     }
 
     private LocalDate parseDate(String value) {
         if (value == null || value.isBlank()) {
             return null;
         }
-        return LocalDate.parse(value, DATE_FORMAT);
+        String trimmed = value.trim();
+        for (DateTimeFormatter formatter : DATE_FORMATS) {
+            try {
+                return LocalDate.parse(trimmed, formatter);
+            } catch (DateTimeParseException ignored) {
+                // try next format
+            }
+        }
+        throw new IllegalArgumentException("Ngày không hợp lệ: " + value + " (dùng yyyy-MM-dd hoặc dd/MM/yyyy)");
     }
 
     private String formatDate(LocalDate date) {

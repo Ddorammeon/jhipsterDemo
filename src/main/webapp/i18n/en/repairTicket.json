@@ -23,16 +23,18 @@
       "acceptanceNote": "Acceptance note",
       "workflow": {
         "title": "Workflow actions",
-        "receive": "Managing dept receives",
-        "assess": "Assess repair approach",
-        "needsReplacement": "Needs replacement (finance approval)",
-        "approveFinance": "Finance approve",
-        "rejectFinance": "Finance reject",
-        "completeRepair": "Complete repair",
+        "receive": "Asset management receives",
+        "assess": "CNTT assess repair",
+        "needsReplacement": "Needs replacement (HC approval)",
+        "approveFinance": "HC approve",
+        "rejectFinance": "HC reject",
+        "completeRepair": "CNTT complete repair",
         "sendForAcceptance": "Send for acceptance",
         "accept": "Acceptance passed",
         "rejectAcceptance": "Acceptance failed",
-        "cancel": "Cancel / dispose"
+        "cancel": "Cancel / dispose",
+        "waitingForApproval": "Waiting for approval",
+        "accessDenied": "You do not have permission. Log in with the responsible department account."
       }
     },
     "RepairTicketStatus": {

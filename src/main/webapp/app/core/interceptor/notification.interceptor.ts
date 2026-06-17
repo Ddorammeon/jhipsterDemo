@@ -29,6 +29,7 @@ export class NotificationInterceptor implements HttpInterceptor {
               type: 'success',
               translationKey: alert,
               translationParams: { param: alertParams },
+              toast: true,
             });
           }
         }

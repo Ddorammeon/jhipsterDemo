@@ -48,6 +48,8 @@ public class RepairTicketDTO implements Serializable {
 
     private EmployeeDTO handledBy;
 
+    private RepairTicketWorkflowPermissionsDTO workflowPermissions;
+
     public Long getId() {
         return id;
     }
@@ -174,6 +176,14 @@ public class RepairTicketDTO implements Serializable {
 
     public void setHandledBy(EmployeeDTO handledBy) {
         this.handledBy = handledBy;
+    }
+
+    public RepairTicketWorkflowPermissionsDTO getWorkflowPermissions() {
+        return workflowPermissions;
+    }
+
+    public void setWorkflowPermissions(RepairTicketWorkflowPermissionsDTO workflowPermissions) {
+        this.workflowPermissions = workflowPermissions;
     }
 
     @Override

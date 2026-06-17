@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="20260615120000-1" author="app">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">SELECT COUNT(*) FROM jhi_user WHERE login = 'hc_staff'</sqlCheck>
+        </preConditions>
+        <insert tableName="jhi_user">
+            <column name="id" valueNumeric="8"/>
+            <column name="login" value="hc_staff"/>
+            <column name="password_hash" value="$2a$10$gSAhZrxMllrbgj/kkK9UceBPpChGWJA7SYIb1Mqo.n5aNLq1/oRrC"/>
+            <column name="first_name" value="Văn"/>
+            <column name="last_name" value="Hành"/>
+            <column name="email" value="hc@hospital.vn"/>
+            <column name="activated" valueBoolean="true"/>
+            <column name="lang_key" value="vi"/>
+            <column name="created_by" value="system"/>
+            <column name="last_modified_by" value="system"/>
+        </insert>
+        <insert tableName="jhi_user_authority">
+            <column name="user_id" valueNumeric="8"/>
+            <column name="authority_name" value="ROLE_USER"/>
+        </insert>
+        <insert tableName="employee">
+            <column name="id" valueNumeric="8"/>
+            <column name="code" value="EMP-008"/>
+            <column name="full_name" value="Văn Thị Hành"/>
+            <column name="phone" value="0908901234"/>
+            <column name="email" value="hc@hospital.vn"/>
+            <column name="employee_code" value="NV-008"/>
+            <column name="status" value="ACTIVE"/>
+            <column name="user_id" valueNumeric="8"/>
+            <column name="department_id" valueNumeric="8"/>
+            <column name="position_id" valueNumeric="3"/>
+        </insert>
+        <insert tableName="rel_employee__accessible_departments">
+            <column name="employee_id" valueNumeric="8"/>
+            <column name="accessible_departments_id" valueNumeric="8"/>
+        </insert>
+    </changeSet>
+</databaseChangeLog>
